@@ -4,10 +4,14 @@
 
 #include "Item.h"
 
-Item::Item(const string &name) {
-    m_name = name;
-    
-    int rarity = (rand()%15) +1;
+Item::Item(int rarity) {
+    if (rarity == -1) {
+        rarity = (rand() % 15) + 1;
+    } else if (rarity < 0) {
+        rarity = 0;
+    } else if (rarity > 15) {
+        rarity = 15;
+    }
     switch (rarity) {
         case 1 ... 5:
             m_rarity = 1;

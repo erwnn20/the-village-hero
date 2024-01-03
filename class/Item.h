@@ -13,7 +13,7 @@ using namespace std;
 
 class Item {
 public:
-    Item(const string &name);
+    Item(int rarity);
     string GetName() {return m_name;};
     vector<int> GetDurability() {return {m_durability->Current(), m_durability->Max()};};
     int GetRarity() {return m_rarity;};
