@@ -33,4 +33,7 @@ add_executable(the_village_hero
         class/item/Weapons/Mace.h
         class/item/Weapons/Dagger.cpp
         class/item/Weapons/Dagger.h
+        class/Statistics.h
+        class/Creature.cpp
+        class/Creature.h
 )

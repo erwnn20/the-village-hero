@@ -4,6 +4,7 @@
 
 #ifndef THE_VILLAGE_HERO_ARMOR_H
 #define THE_VILLAGE_HERO_ARMOR_H
+#include <map>
 #include "../Item.h"
 
 
@@ -16,6 +17,8 @@ private:
     int m_defense;
 
 };
+
+map<string,Armor*> DefaultArmor();
 
 
 #endif //THE_VILLAGE_HERO_ARMOR_H

@@ -3,7 +3,39 @@
 //
 
 #include "Armor.h"
+#include "Armors/Boots.h"
+#include "Armors/Chestplate.h"
+#include "Armors/Helmet.h"
+#include "Armors/Pants.h"
+#include "Armors/Shield.h"
 
 Armor::Armor(std::string &name, int durability, int rarity, int defense) : Item(name,durability,rarity){
     m_defense = defense;
+}
+
+
+map<string,Armor*> DefaultArmor() {
+    map<string,Armor*> defaultArmor;
+
+    string name = "helmet";
+    Armor* pObj = new Helmet((string &) "", 0, 0, 0);
+    defaultArmor[name] = pObj;
+
+    name = "chestplate";
+    pObj = new Chestplate((string &) "", 0, 0, 0);
+    defaultArmor[name] = pObj;
+
+    name = "pants";
+    pObj = new Pants((string &) "", 0, 0, 0);
+    defaultArmor[name] = pObj;
+
+    name = "boots";
+    pObj = new Boots((string &) "", 0, 0, 0,0);
+    defaultArmor[name] = pObj;
+
+    name = "shield";
+    pObj = new Shield((string &) "", 0, 0, 0);
+    defaultArmor[name] = pObj;
+
+    return defaultArmor;
 }

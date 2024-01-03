@@ -9,3 +9,7 @@ Weapon::Weapon(std::string &name, int durability, int rarity, int close_attack, 
     m_range_attack = range_attack;
     m_magic_attack = magic_attack;
 }
+
+Weapon* DefaultWeapon() {
+    return new Weapon((string &) "",0,0,0,0,0);
+};

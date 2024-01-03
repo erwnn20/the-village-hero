@@ -21,5 +21,7 @@ private:
 
 };
 
+Weapon* DefaultWeapon();
+
 
 #endif //THE_VILLAGE_HERO_WEAPON_H
