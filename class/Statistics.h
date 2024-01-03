@@ -8,11 +8,15 @@
 
 class Statistics {
 public:
-    Statistics(int current, int max) {
-        this->current = current;
-        this->max = max;
-    }
+    Statistics(int current, int max);
+    void SetMax(int nbr);
+    int Max() const;
 
+    void operator < (int add);
+    void operator << (int set);
+    int Current() const;
+
+private:
     int current;
     int max;
 };
