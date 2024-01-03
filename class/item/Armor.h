@@ -10,10 +10,10 @@
 
 class Armor : public Item {
 public:
-    Armor(string &name, int durability, int rarity, int defense);
+    Armor(int rarity, int durability = 1, int defense = 0);
     int GetDefense() {return m_defense;};
 
-private:
+protected:
     int m_defense;
 
 };

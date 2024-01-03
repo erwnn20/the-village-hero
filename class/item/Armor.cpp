@@ -9,8 +9,11 @@
 #include "Armors/Pants.h"
 #include "Armors/Shield.h"
 
-Armor::Armor(std::string &name, int durability, int rarity, int defense) : Item(name,durability,rarity){
+Armor::Armor(int rarity, int durability, int defense) : Item(rarity) {
     m_defense = defense;
+
+    m_durability->SetMax(durability);
+    *m_durability << m_durability->Max();
 }
 
 

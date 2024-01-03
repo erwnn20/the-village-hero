@@ -9,7 +9,7 @@
 
 class Chestplate : public Armor {
 public:
-    Chestplate(string &name, int durability, int rarity, int defense);
+    Chestplate(const string &name = "", int rarity = -1);
 };
 
 

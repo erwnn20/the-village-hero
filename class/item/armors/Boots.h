@@ -9,7 +9,8 @@
 
 class Boots : public Armor {
 public:
-    Boots(string &name, int durability, int rarity, int defense, int agility);
+    Boots(const string &name = "", int rarity = -1);
+    int GetAgility() {return m_agility;};
 
 private:
     int m_agility;

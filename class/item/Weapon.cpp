@@ -8,8 +8,9 @@ Weapon::Weapon(int rarity, int durability, int closeAttack, int rangeAttack, int
     m_closeAttack = closeAttack;
     m_rangeAttack = rangeAttack;
     m_magicAttack = magicAttack;
-    *m_durability << durability;
+
     m_durability->SetMax(durability);
+    *m_durability << m_durability->Max();
 
 }
 

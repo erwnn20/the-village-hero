@@ -9,7 +9,7 @@
 
 class Pants : public Armor {
 public:
-    Pants(string &name, int durability, int rarity, int defense);
+    Pants(const string &name = "", int rarity = -1);
 };
 
 

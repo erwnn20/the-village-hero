@@ -9,7 +9,7 @@
 
 class Shield : public Armor {
 public:
-    Shield(string &name, int durability, int rarity, int defense);
+    Shield(const string &name = "", int rarity = -1);
 };
 
 

@@ -4,6 +4,21 @@
 
 #include "Boots.h"
 
-Boots::Boots(std::string &name, int durability, int rarity, int defense, int agility) : Armor(name,durability,rarity,defense){
-    m_agility = agility;
+Boots::Boots(const string &name, int rarity) : Armor(rarity) {
+    if (!name.empty()) {
+        m_name = name;
+    } else {
+        // generer un nom aleatoire
+    }
+
+    //durability
+    m_durability->SetMax(m_rarity * 3);
+    *m_durability << m_durability->Max();
+
+    //defense
+    m_defense = (rand()%3) + m_rarity;
+
+    // agility
+    m_agility = (rand()%3) + 3 * m_rarity;
+
 }
