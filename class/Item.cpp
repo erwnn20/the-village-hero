@@ -4,16 +4,34 @@
 
 #include "Item.h"
 
-Item::Item(std::string &name, int durability, int rarity) {
+Item::Item(const string &name) {
     m_name = name;
-    m_durability = durability;
-    m_rarity = rarity;
+    
+    int rarity = (rand()%15) +1;
+    switch (rarity) {
+        case 1 ... 5:
+            m_rarity = 1;
+            break;
+        case 6 ... 9:
+            m_rarity = 2;
+            break;
+        case 10 ... 12:
+            m_rarity = 3;
+            break;
+        case 13 ... 14:
+            m_rarity = 4;
+            break;
+        case 15:
+            m_rarity = 5;
+            break;
+    }
+
     m_broken = false;
 }
 
 void Item::CheckStatus() {
-    if (m_durability <= 0) {
-        m_durability = 0;
+    if (m_durability->Current() <= 0) {
+        *m_durability << 0;
         m_broken = true;
     } else {
         m_broken = false;

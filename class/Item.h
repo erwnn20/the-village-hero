@@ -5,24 +5,26 @@
 #ifndef THE_VILLAGE_HERO_ITEM_H
 #define THE_VILLAGE_HERO_ITEM_H
 #include <iostream>
+#include <vector>
+#include "Statistics.h"
 
 using namespace std;
 
 
 class Item {
 public:
-    Item(string &name, int durability, int rarity);
+    Item(const string &name);
     string GetName() {return m_name;};
-    int GetDurability() {return m_durability;};
+    vector<int> GetDurability() {return {m_durability->Current(), m_durability->Max()};};
     int GetRarity() {return m_rarity;};
     bool GetBroken() {return m_broken;};
 
     void CheckStatus();
 
 
-private:
+protected:
     string m_name;
-    int m_durability;
+    Statistics* m_durability;
     int m_rarity;
     bool m_broken;
 };

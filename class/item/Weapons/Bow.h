@@ -9,7 +9,7 @@
 
 class Bow : public Weapon {
 public:
-    Bow(string &name, int durability, int rarity, int close_attack, int range_attack, int magic_attack);
+    Bow(const string &name = "");
     void SetArrow (short nbr);
 
 private:

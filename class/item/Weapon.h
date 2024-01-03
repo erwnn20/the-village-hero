@@ -9,15 +9,15 @@
 
 class Weapon : public Item {
 public:
-    Weapon(string &name, int durability, int rarity, int close_attack, int range_attack, int magic_attack);
-    int GetCloseAttack() {return m_close_attack;};
-    int GetRangeAttack() {return m_range_attack;};
-    int GetMagicAttack() {return m_magic_attack;};
+    Weapon(const string &name, int durability = 0, int close_attack = 0, int range_attack = 0, int magic_attack = 0);
+    int GetCloseAttack() {return m_closeAttack;};
+    int GetRangeAttack() {return m_rangeAttack;};
+    int GetMagicAttack() {return m_magicAttack;};
 
-private:
-    int m_close_attack;
-    int m_range_attack;
-    int m_magic_attack;
+protected:
+    int m_closeAttack;
+    int m_rangeAttack;
+    int m_magicAttack;
 
 };
 

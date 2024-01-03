@@ -9,7 +9,7 @@
 
 class Dagger : public Weapon {
 public:
-    Dagger(string &name, int durability, int rarity, int close_attack, int range_attack, int magic_attack);
+    Dagger(const string &name);
 
 };
 

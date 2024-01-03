@@ -9,7 +9,7 @@
 
 class MagicWand : public Weapon {
 public:
-    MagicWand(string &name, int durability, int rarity, int close_attack, int range_attack, int magic_attack);
+    MagicWand(const string &name);
 
 };
 

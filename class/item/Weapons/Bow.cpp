@@ -4,7 +4,26 @@
 
 #include "Bow.h"
 
-Bow::Bow(std::string &name, int durability, int rarity, int close_attack, int range_attack, int magic_attack) : Weapon(name,durability,rarity,close_attack,range_attack,magic_attack) {}
+Bow::Bow(const string &name) : Weapon(name) {
+    if (!name.empty()) {
+        m_name = name;
+    } else {
+        // generer un nom aleatoire
+    }
+
+    //durability
+    m_durability->SetMax(m_rarity * 8);
+    *m_durability << m_durability->Max();
+
+    //close
+    m_closeAttack = 1;
+
+    //range
+    m_rangeAttack =  (rand()%3) + 8 * m_rarity;
+
+    //magic
+    m_magicAttack = 0;
+}
 
 void Bow::SetArrow(short nbr) {
     m_arrows += nbr;
