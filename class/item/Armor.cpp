@@ -17,27 +17,27 @@ Armor::Armor(int rarity, int durability, int defense) : Item(rarity) {
 }
 
 
-map<string,Armor*> DefaultArmor() {
+map<string,Armor*> DefaultArmor(int rarity) {
     map<string,Armor*> defaultArmor;
 
     string name = "helmet";
-    Armor* pObj = new Helmet((string &) "", 0, 0, 0);
+    Armor* pObj = new Helmet((string &) "",rarity);
     defaultArmor[name] = pObj;
 
     name = "chestplate";
-    pObj = new Chestplate((string &) "", 0, 0, 0);
+    pObj = new Chestplate((string &) "", rarity);
     defaultArmor[name] = pObj;
 
     name = "pants";
-    pObj = new Pants((string &) "", 0, 0, 0);
+    pObj = new Pants((string &) "", rarity);
     defaultArmor[name] = pObj;
 
     name = "boots";
-    pObj = new Boots((string &) "", 0, 0, 0,0);
+    pObj = new Boots((string &) "", rarity);
     defaultArmor[name] = pObj;
 
     name = "shield";
-    pObj = new Shield((string &) "", 0, 0, 0);
+    pObj = new Shield((string &) "", rarity);
     defaultArmor[name] = pObj;
 
     return defaultArmor;

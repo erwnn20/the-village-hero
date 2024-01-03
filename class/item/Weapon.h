@@ -21,7 +21,7 @@ protected:
 
 };
 
-Weapon* DefaultWeapon();
+Weapon* DefaultWeapon(int rarity = 0);
 
 
 #endif //THE_VILLAGE_HERO_WEAPON_H

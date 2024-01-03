@@ -18,7 +18,7 @@ protected:
 
 };
 
-map<string,Armor*> DefaultArmor();
+map<string,Armor*> DefaultArmor(int rarity = 0);
 
 
 #endif //THE_VILLAGE_HERO_ARMOR_H

@@ -14,6 +14,6 @@ Weapon::Weapon(int rarity, int durability, int closeAttack, int rangeAttack, int
 
 }
 
-Weapon* DefaultWeapon() {
-    return new Weapon((string &) "");
+Weapon* DefaultWeapon(int rarity) {
+    return new Weapon(0);
 };
