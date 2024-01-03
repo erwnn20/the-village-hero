@@ -14,12 +14,11 @@
 class Creature {
 public:
     Creature();
-    //Creature(int pv, int agility, int closeAttack, int rangeAttack, int magicAttack, int defense, Weapon* hand = DefaultWeapon(), const map<string,Armor*>& armor = DefaultArmor());
     void Attack(Creature*);
     int Protect();
     bool CheckAlive();
 
-private:
+protected:
     string m_name;
     Statistics* m_hp{};
     Statistics* m_agility{};

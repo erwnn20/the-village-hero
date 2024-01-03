@@ -8,6 +8,7 @@
 
 
 class Monster : public Creature {
+public:
     Monster(int difficulty);
 
 private:
