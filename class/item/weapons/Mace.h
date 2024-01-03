@@ -9,7 +9,7 @@
 
 class Mace : public Weapon {
 public:
-    Mace(const string &name);
+    Mace(const string &name = "", int rarity = -1);
 
 };
 

@@ -4,7 +4,7 @@
 
 #include "Bow.h"
 
-Bow::Bow(const string &name) : Weapon(name) {
+Bow::Bow(const string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {

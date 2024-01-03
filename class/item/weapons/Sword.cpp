@@ -4,7 +4,7 @@
 
 #include "Sword.h"
 
-Sword::Sword(const string &name) : Weapon(name) {
+Sword::Sword(const string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {

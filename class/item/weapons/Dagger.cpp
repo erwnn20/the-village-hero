@@ -4,7 +4,7 @@
 
 #include "Dagger.h"
 
-Dagger::Dagger(const string &name) : Weapon(name) {
+Dagger::Dagger(const string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {

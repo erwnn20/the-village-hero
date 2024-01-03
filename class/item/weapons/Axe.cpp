@@ -4,7 +4,7 @@
 
 #include "Axe.h"
 
-Axe::Axe(const string &name) : Weapon(name) {
+Axe::Axe(const string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {

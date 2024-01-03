@@ -9,7 +9,7 @@
 
 class Sword : public Weapon {
 public:
-    Sword(const string &name = "");
+    Sword(const string &name = "", int rarity = -1);
 
 };
 

@@ -4,7 +4,7 @@
 
 #include "MagicWand.h"
 
-MagicWand::MagicWand(const string &name) : Weapon(name) {
+MagicWand::MagicWand(const string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {
@@ -19,7 +19,7 @@ MagicWand::MagicWand(const string &name) : Weapon(name) {
     m_closeAttack = 1;
 
     //range
-    m_rangeAttack = m_magicAttack / 4;
+    m_rangeAttack = m_magicAttack / 6;
 
     //magic
     m_magicAttack = (rand()%3) + 7 * m_rarity;

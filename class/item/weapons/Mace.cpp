@@ -4,7 +4,7 @@
 
 #include "Mace.h"
 
-Mace::Mace(const string &name) : Weapon(name) {
+Mace::Mace(const string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {

@@ -4,7 +4,7 @@
 
 #include "Weapon.h"
 
-Weapon::Weapon(const string &name, int durability, int closeAttack, int rangeAttack, int magicAttack) : Item(name){
+Weapon::Weapon(int rarity, int durability, int closeAttack, int rangeAttack, int magicAttack) : Item(rarity){
     m_closeAttack = closeAttack;
     m_rangeAttack = rangeAttack;
     m_magicAttack = magicAttack;

@@ -9,7 +9,7 @@
 
 class Weapon : public Item {
 public:
-    Weapon(const string &name, int durability = 0, int close_attack = 0, int range_attack = 0, int magic_attack = 0);
+    Weapon(int rarity, int durability = 0, int close_attack = 0, int range_attack = 0, int magic_attack = 0);
     int GetCloseAttack() {return m_closeAttack;};
     int GetRangeAttack() {return m_rangeAttack;};
     int GetMagicAttack() {return m_magicAttack;};
