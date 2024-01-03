@@ -13,11 +13,15 @@
 
 class Creature {
 public:
-    Creature(int pv, int agility, int closeAttack, int rangeAttack, int magicAttack, int defense, Weapon* hand = DefaultWeapon(), const map<string,Armor*>& armor = DefaultArmor());
+    Creature();
+    //Creature(int pv, int agility, int closeAttack, int rangeAttack, int magicAttack, int defense, Weapon* hand = DefaultWeapon(), const map<string,Armor*>& armor = DefaultArmor());
+    void Attack(Creature*);
+    int Protect();
+    bool CheckAlive();
 
 private:
-    std::string m_name;
-    Statistics* m_pv{};
+    string m_name;
+    Statistics* m_hp{};
     Statistics* m_agility{};
     Statistics* m_closeAttack{};
     Statistics* m_rangeAttack{};

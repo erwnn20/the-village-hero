@@ -1,0 +1,25 @@
+//
+// Created by Erwann on 03/01/2024.
+//
+
+#ifndef THE_VILLAGE_HERO_HERO_H
+#define THE_VILLAGE_HERO_HERO_H
+#include "../Creature.h"
+
+
+class Hero : public Creature {
+    Hero();
+    void CheckLevel();
+    void Cure(int hp);
+
+private:
+    int m_xp;
+    int m_level;
+    int m_gold;
+    vector<Weapon*> m_inventory;
+
+
+};
+
+
+#endif //THE_VILLAGE_HERO_HERO_H

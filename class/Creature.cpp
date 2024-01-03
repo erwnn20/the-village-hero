@@ -4,14 +4,20 @@
 
 #include "Creature.h"
 
+Creature::Creature() {
+
+}
+
+/*
 Creature::Creature(int pv, int agility, int closeAttack, int rangeAttack, int magicAttack, int defense, Weapon *hand, const map<std::string, Armor *>& armor) {
-    m_pv->max = pv;
-    m_pv->current = pv;
-    m_agility->current = agility;
-    m_closeAttack->current = closeAttack;
-    m_rangeAttack->current = rangeAttack;
-    m_magicAttack->current = magicAttack;
-    m_defense->current = defense;
+    m_pv->SetMax(pv);
+    *m_pv << pv;
+    *m_agility << agility;
+    *m_closeAttack << closeAttack;
+    *m_rangeAttack << rangeAttack;
+    *m_magicAttack << magicAttack;
+    *m_defense << defense;
     m_hand = hand;
     m_armor = armor;
 }
+ */
