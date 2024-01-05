@@ -42,3 +42,35 @@ map<string,Armor*> DefaultArmor(int rarity) {
 
     return defaultArmor;
 }
+
+map<string,Armor*> DefaultArmorMonster(int difficulty) {
+    map<string,Armor*> defaultArmor;
+    string name;
+    Armor* pObj;
+
+    if ((rand()%5) < difficulty) {
+        name = "helmet";
+        pObj = new Helmet((string &) "", rand() % 5 + 1);
+        defaultArmor[name] = pObj;
+    }
+
+    if ((rand()%5) < difficulty) {
+        name = "chestplate";
+        pObj = new Chestplate((string &) "", rand() % 5 + 1);
+        defaultArmor[name] = pObj;
+    }
+
+    if ((rand()%5) < difficulty) {
+        name = "pants";
+        pObj = new Pants((string &) "", rand() % 5 + 1);
+        defaultArmor[name] = pObj;
+    }
+
+    if ((rand()%5) < difficulty) {
+        name = "boots";
+        pObj = new Boots((string &) "", rand() % 5 + 1);
+        defaultArmor[name] = pObj;
+    }
+
+    return defaultArmor;
+}

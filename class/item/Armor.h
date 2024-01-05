@@ -6,6 +6,7 @@
 #define THE_VILLAGE_HERO_ARMOR_H
 #include <map>
 #include "../Item.h"
+#include "../creature/Hero.h"
 
 
 class Armor : public Item {
@@ -19,6 +20,7 @@ protected:
 };
 
 map<string,Armor*> DefaultArmor(int rarity = 0);
+map<string,Armor*> DefaultArmorMonster(int difficulty);
 
 
 #endif //THE_VILLAGE_HERO_ARMOR_H

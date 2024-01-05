@@ -3,7 +3,6 @@
 //
 
 #include "Villager.h"
-#include "../../item/Weapon.h"
 
 Villager::Villager() {
     // gold
