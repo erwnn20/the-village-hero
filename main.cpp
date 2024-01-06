@@ -90,25 +90,25 @@ int main()
 
     clearConsole();
 
-    // générer le hero en fonction du type avec le pseudo pour le nom
+    // generer le hero en fonction du type avec le pseudo pour le nom
 
-    // générer les armes en fonction du type de héro et mettre l'arme de base
+    // generer les armes en fonction du type de hero et mettre l'arme de base
 
     displayWithTime("Tu n'a pas d'arme ? Tiens je te donne celle la !\nNos mineurs ont peur d'aller dans cette mine. Ca ne peux plus continuer comme cela.\n");
 
-    // générer l'arme en fonction du type de personnage
+    // generer l'arme en fonction du type de personnage
     //cout << "Tu obtients " << Item.getName() << endl;
 
     wait(4000);
 
     clearConsole();
 
-    // générer la première mine de lvl 1
+    // generer la premiere mine de lvl 1
 
     Mine Mine("La mine oubliee de Phancreux");
     cout << "Tu entres dans " << Mine.getName() << endl;
 
-    //génération du premier monstre
+    //generation du premier monstre
 
     //combat
     // test si hero est mort
