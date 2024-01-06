@@ -39,6 +39,13 @@ int main()
 
     clearConsole();
 
+    Building city("Nannesse");
+    cout << "Tu entres dans la ville de " << city.getName() << endl;
+
+    wait(2000);
+    clearConsole();
+
+
     displayWithTime("Parfait, ");
     cout << pseudo << endl;
 
@@ -116,13 +123,14 @@ int main()
 
     //si non
 
+    wait(2000);
     clearConsole();
 
     cout << "Tu obtients " << Mine.getGold() << " or"<< endl;
 
 
 
-    displayWithTime("Super tu as protege la mine pour les mineurs. Maintenant tu peux choisir ou aller: \nDormir a l'auberge Lebrethon \nAcheter des armes au commerce de parchemins \nAller voir derriere le commerce de parchemin \nAller combattre une autre mine");
+    displayWithTime("Super tu as protege la mine pour les mineurs. Maintenant tu peux choisir ou aller: \nDormir a l'auberge Lebrethon \nAcheter des armes au commerce de parchemins \nAller voir derriere le commerce de parchemin \nAller combattre une autre mine\n");
 
 
 
@@ -212,7 +220,7 @@ int main()
 
 
 
-
+    clearConsole();
 
     displayWithTime("Super je te fais confiance pour la suite ! Ton objectif sera de tuer tous les monstres presents dans les mines.\nLa plus grosse mine de la region a beaucoup de monstre, il faudra faire attention");
 
