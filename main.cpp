@@ -214,7 +214,7 @@ int main()
 
 
 
-    displayWithTime("Super je te fais confiance pour la suite ! Ton objectif sera de tuer tous les monstres présents dans les mines.\nLa plus grosse mine de la région à beaucoup de monstre, il faudra faire attention");
+    displayWithTime("Super je te fais confiance pour la suite ! Ton objectif sera de tuer tous les monstres presents dans les mines.\nLa plus grosse mine de la region a beaucoup de monstre, il faudra faire attention");
 
 
 
