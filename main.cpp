@@ -1,9 +1,283 @@
 #include <iostream>
+#include <cctype>           // test avec upper pour le type de personnage
+
+#include "functions.h"
+#include "Building.h"
+#include "Hostel.h"
+#include "mine.h"
+#include "Merchant.h"
+#include "SecretMerchant.h"
 
 using namespace std;
 
+
+
 int main()
 {
-    cout << "Hello world!" << endl;
+    displayWithTime("Bonjour, jeune voyageur ! Comment t'appelles-tu ?\n");
+    string pseudo;
+    cin >> pseudo;
+
+
+    clearConsole();
+
+    displayWithTime("Es-tu sur de garder ce nom ?\n");
+    cout << pseudo << endl;
+    string answer;
+    cin >> answer;
+
+    while (answer != "oui") {
+        displayWithTime("D'accord, entre ton nouveau pseudo : ");
+        cin >> pseudo;
+
+        displayWithTime("Bonjour, ");
+        cout << pseudo<<endl;
+
+        displayWithTime("Veux-tu conserver ce nouveau nom ? Reponds par 'oui' ou 'non': ");
+        cin >> answer;
+    }
+
+    clearConsole();
+
+    displayWithTime("Parfait, ");
+    cout << pseudo << endl;
+
+    displayWithTime("Tu vas devoir nous aider! \nDes monstres apparaissent de plus en plus dans nos mines et certains sont tres forts.\nEnquete sur ce mystere.");
+
+    wait(7000);
+
+    clearConsole();
+
+    displayWithTime("De quel type es-tu ? Warrior, Archer, Magician, Assassin, Villager\n");
+    string typeHero;
+    cin >> typeHero;
+
+    while (typeHero != "Warrior" || typeHero != "Archer" || typeHero != "Magician" || typeHero != "Assassin" ||typeHero != "Villager")
+        {
+        if (typeHero == "Warrior") {
+            displayWithTime("Vous avez choisi d'etre un : ");
+            cout << typeHero << endl;
+            break;
+
+        } else if (typeHero == "Archer") {
+            displayWithTime("Vous avez choisi d'etre un : ");
+            cout << typeHero << endl;
+            break;
+
+        } else if (typeHero == "Magician") {
+            displayWithTime("Vous avez choisi d'etre un : ");
+            cout << typeHero << endl;
+            break;
+
+        } else if (typeHero == "Assassin") {
+            displayWithTime("Vous avez choisi d'etre un : ");
+            cout << typeHero << endl;
+            break;
+
+        } else if (typeHero == "Villager") {
+            displayWithTime("Vous avez choisi d'etre un : ");
+            cout << typeHero << endl;
+            break;
+
+        } else {
+            displayWithTime("Donne nous ta vraie race !\n");
+            cin >> typeHero;
+        }
+
+    }
+
+    wait(2000);
+
+    clearConsole();
+
+    // générer le hero en fonction du type avec le pseudo pour le nom
+
+    // générer les armes en fonction du type de héro et mettre l'arme de base
+
+    displayWithTime("Tu n'a pas d'arme ? Tiens je te donne celle la !\nNos mineurs ont peur d'aller dans cette mine. Ca ne peux plus continuer comme cela.\n");
+
+    // générer l'arme en fonction du type de personnage
+    //cout << "Tu obtients " << Item.getName() << endl;
+
+    wait(4000);
+
+    clearConsole();
+
+    // générer la première mine de lvl 1
+
+    Mine Mine("La mine oubliee de Phancreux");
+    cout << "Tu entres dans " << Mine.getName() << endl;
+
+    //génération du premier monstre
+
+    //combat
+    // test si hero est mort
+    // si oui  cout << "Tu es mort ! Relance une partie"<< endl;
+
+    //si non
+
+    clearConsole();
+
+    cout << "Tu obtients " << Mine.getGold() << " or"<< endl;
+
+
+
+    displayWithTime("Super tu as protege la mine pour les mineurs. Maintenant tu peux choisir ou aller: \nDormir a l'auberge Lebrethon \nAcheter des armes au commerce de parchemins \nAller voir derriere le commerce de parchemin \nAller combattre une autre mine");
+
+
+
+    // test de l'endroit ou il va
+
+    string choicePlace;
+    cin >> choicePlace;
+
+
+
+
+    while (choicePlace != "auberge" || choicePlace != "commerce" || choicePlace != "commerce secret" || choicePlace != "combattre")
+        {
+        if (choicePlace == "auberge") {
+            displayWithTime("Vous allez vers l'");
+            cout << choicePlace << endl;
+
+            //constructeur
+
+            break;
+
+        } else if (choicePlace == "commerce") {
+            displayWithTime("Vous allez vers le ");
+            cout << choicePlace << endl;
+
+            //constructeur
+
+            break;
+
+        } else if (choicePlace == "commerce secret") {
+            displayWithTime("Vous avez choisi d'etre un : ");
+            cout << choicePlace << endl;
+
+            //if Hero.getLevel() < 5 {
+            //displayWithTime("Tu n'a pas encore le niveau necessaire, tu dois choisir entre 'auberge', 'commerce', 'combattre'\n");
+            //cin >> choicePlace;
+
+            //}else{
+                //constructeur
+
+            //}
+
+
+
+
+
+
+            break;
+
+        } else if (choicePlace == "combattre") {
+            displayWithTime("Vous allez ");
+            cout << choicePlace << endl;
+            // fight();
+
+            break;
+
+        } else {
+            displayWithTime("Tu dois choisir entre 'auberge', 'commerce', 'commerce secret', 'combattre'\n");
+            cin >> choicePlace;
+        }
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    displayWithTime("Super je te fais confiance pour la suite ! Ton objectif sera de tuer tous les monstres présents dans les mines.\nLa plus grosse mine de la région à beaucoup de monstre, il faudra faire attention");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    //Building B("Batiment principal");
+    //cout << "Nom du batiment : " << B.getName() << endl;
+
+
+    //Hostel H("Auberge Lebrethon");
+    //cout << "Nom du batiment : " << H.getName() << endl;
+
+
+    //Mine Mi("La mine oubliee de Phancreux");
+    //cout << "Nom du batiment : " << Mi.getName() << endl;
+    //cout << "Nombre d'or : " << Mi.getGold() << endl;
+
+    //cout << "Niveau du batiment : " << Mi.getLevel() << endl;
+    //Mi.setLevel(3);
+    //cout << "Niveau du batiment : " << Mi.getLevel() << endl;
+
+
+
+    //Merchant Me("Commerce de parchemins");
+    //cout << "Nom du batiment : " << Me.getName() << endl;
+
+
+    //SecretMerchant S("Marchand de l'ombre");
+    //cout << "Nom du batiment : " << S.getName() << endl;
+
     return 0;
 }
+
+
+
+
+
+
+
+
+
+
