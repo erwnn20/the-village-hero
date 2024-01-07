@@ -15,18 +15,22 @@ class Item {
 public:
     Item(int rarity);
     string GetName() {return m_name;};
-    vector<int> GetDurability() {return {m_durability->Current(), m_durability->Max()};};
+    Statistics* GetDurability(){return m_durability;};
     int GetRarity() {return m_rarity;};
-    bool GetBroken() {return m_broken;};
+    bool GetBroken();
 
-    void CheckStatus();
+    void Damage(int damages);
 
+    template <typename T> char* get_typename(T& object);
 
 protected:
     string m_name;
     Statistics* m_durability;
     int m_rarity;
     bool m_broken;
+
+private:
+    void CheckStatus();
 };
 
 

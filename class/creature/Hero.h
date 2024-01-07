@@ -10,16 +10,19 @@
 class Hero : public Creature {
 public:
     Hero();
+
     void CheckLevel();
     void Cure(int hp);
+    void ChangeWeapon();
+    void Attack(Creature *creature) override;
+
+    void DisplayPlayer();
 
 protected:
     int m_xp;
     int m_level;
     int m_gold;
     vector<Weapon*> m_inventory;
-
-
 
 };
 

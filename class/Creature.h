@@ -14,9 +14,15 @@
 class Creature {
 public:
     Creature();
-    void Attack(Creature*);
+    string Name() {return m_name;};
+
+    virtual void Attack(Creature *creature) = 0;
+    void operator<(int damages); // take damages
     int Protect();
     bool CheckAlive();
+
+    template <typename T> char* get_typename(T& object);
+
 
 protected:
     string m_name;

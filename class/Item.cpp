@@ -3,6 +3,7 @@
 //
 
 #include "Item.h"
+#include <cxxabi.h>
 
 Item::Item(int rarity) {
     if (rarity == -1) {
@@ -33,6 +34,17 @@ Item::Item(int rarity) {
     m_broken = false;
 }
 
+bool Item::GetBroken() {
+    CheckStatus();
+    return m_broken;
+}
+
+
+void Item::Damage(int damages) {
+    *m_durability < -damages;
+    CheckStatus();
+}
+
 void Item::CheckStatus() {
     if (m_durability->Current() <= 0) {
         *m_durability << 0;
@@ -40,4 +52,8 @@ void Item::CheckStatus() {
     } else {
         m_broken = false;
     }
+}
+
+template <typename T> char* Item::get_typename(T& object){
+    return abi::__cxa_demangle(typeid(object).name(), 0, 0, 0);
 }

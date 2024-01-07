@@ -14,6 +14,8 @@ public:
     int GetRangeAttack() {return m_rangeAttack;};
     int GetMagicAttack() {return m_magicAttack;};
 
+    void Display(int wide);
+
 protected:
     int m_closeAttack;
     int m_rangeAttack;

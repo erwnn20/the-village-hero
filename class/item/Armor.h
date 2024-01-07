@@ -14,6 +14,8 @@ public:
     Armor(int rarity, int durability = 1, int defense = 0);
     int GetDefense() {return m_defense;};
 
+    void Display(int wide);
+
 protected:
     int m_defense;
 

@@ -19,26 +19,30 @@ Armor::Armor(int rarity, int durability, int defense) : Item(rarity) {
 
 map<string,Armor*> DefaultArmor(int rarity) {
     map<string,Armor*> defaultArmor;
+    string name;
+    Armor *pObj;
 
-    string name = "helmet";
-    Armor* pObj = new Helmet((string &) "",rarity);
-    defaultArmor[name] = pObj;
+    if (rarity != 0) {
+        name = "helmet";
+        pObj = new Helmet((string &) "", rarity);
+        defaultArmor[name] = pObj;
 
-    name = "chestplate";
-    pObj = new Chestplate((string &) "", rarity);
-    defaultArmor[name] = pObj;
+        name = "chestplate";
+        pObj = new Chestplate((string &) "", rarity);
+        defaultArmor[name] = pObj;
 
-    name = "pants";
-    pObj = new Pants((string &) "", rarity);
-    defaultArmor[name] = pObj;
+        name = "pants";
+        pObj = new Pants((string &) "", rarity);
+        defaultArmor[name] = pObj;
 
-    name = "boots";
-    pObj = new Boots((string &) "", rarity);
-    defaultArmor[name] = pObj;
+        name = "boots";
+        pObj = new Boots((string &) "", rarity);
+        defaultArmor[name] = pObj;
 
-    name = "shield";
-    pObj = new Shield((string &) "", rarity);
-    defaultArmor[name] = pObj;
+        name = "shield";
+        pObj = new Shield((string &) "", rarity);
+        defaultArmor[name] = pObj;
+    }
 
     return defaultArmor;
 }
@@ -73,4 +77,12 @@ map<string,Armor*> DefaultArmorMonster(int difficulty) {
     }
 
     return defaultArmor;
+}
+
+void Armor::Display(int wide) {
+    cout.width(0); cout << get_typename(*this) << " " << GetName();
+    cout.width(0); (GetBroken()) ? cout << " (broken)" << endl : cout << endl;
+    cout.width(wide); cout << left << "Rarity" << left << GetRarity() << endl ;
+    cout.width(wide); cout << left << "Durability" << left << GetDurability()->DisplayStr() << endl ;
+    cout.width(wide); cout << left << "Defense" << left << GetDefense() << endl ;
 }

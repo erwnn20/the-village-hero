@@ -3,6 +3,7 @@
 //
 
 #include "Statistics.h"
+#include <string>
 
 Statistics::Statistics(int current, int max) {
     this->current = current;
@@ -33,4 +34,8 @@ void Statistics::operator<<(int set) {
 
 int Statistics::Current() const {
     return current;
+}
+
+std::string Statistics::DisplayStr(){
+    return std::to_string(current) + "/" + std::to_string(max);
 }

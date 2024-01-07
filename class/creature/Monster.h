@@ -10,11 +10,13 @@
 class Monster : public Creature {
 public:
     Monster(int difficulty);
-    float StatsGrid(int difficulty);
+    virtual void Attack(Creature *creature);
 
 
 protected:
     Statistics* m_difficuty;
+
+    float StatsGrid(int difficulty);
 
 private:
     vector<float> m_statsGrid;
