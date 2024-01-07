@@ -210,9 +210,9 @@ int main()
 
 
 
+    //tout les destructeurs a mettre ici
 
-
-    clearConsole();
+    //clearConsole();
 
 
 
