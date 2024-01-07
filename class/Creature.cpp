@@ -5,8 +5,7 @@
 #include "Creature.h"
 #include <cxxabi.h>
 
-Creature::Creature() {
-}
+Creature::Creature() = default;
 
 bool Creature::CheckAlive() {
     if (m_hp->Current() <= 0) {
@@ -26,11 +25,11 @@ void Creature::operator<(int damages) {
 
 int Creature::Protect() {
     int protection = m_defense->Current();
-    if (m_armor.size() != 0) {
-        for(map<string,Armor*>::iterator armorElement = m_armor.begin();armorElement != m_armor.end() ; ++armorElement) {
-            if (!armorElement->second->GetBroken()) {
-                protection += armorElement->second->GetDefense();
-                armorElement->second->Damage(1);
+    if (!m_armor.empty()) {
+        for(auto & armorElement : m_armor) {
+            if (!armorElement.second->GetBroken()) {
+                protection += armorElement.second->GetDefense();
+                armorElement.second->Damage(1);
             }
         }
     }
@@ -38,5 +37,5 @@ int Creature::Protect() {
 }
 
 template <typename T> char* Creature::get_typename(T& object){
-    return abi::__cxa_demangle(typeid(object).name(), 0, 0, 0);
+    return abi::__cxa_demangle(typeid(object).name(), nullptr, nullptr, nullptr);
 }
