@@ -63,4 +63,15 @@ add_executable(the_village_hero
         class/creature/monsters/Wizard.h
         class/creature/monsters/Spider.cpp
         class/creature/monsters/Spider.h
+        class/Building.cpp
+        class/Building.h
+        class/building/Hostel.cpp
+        class/building/Hostel.h
+        class/building/Merchant.cpp
+        class/building/Merchant.h
+        class/building/mine.cpp
+        class/building/mine.h
+        class/building/SecretMerchant.cpp
+        class/building/SecretMerchant.h
+
 )
