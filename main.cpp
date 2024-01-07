@@ -14,6 +14,8 @@ using namespace std;
 
 int main()
 {
+
+
     displayWithTime("Bonjour, jeune voyageur ! Comment t'appelles-tu ?\n");
     string pseudo;
     cin >> pseudo;
@@ -120,7 +122,7 @@ int main()
     //combat
     // test si hero est mort
     // si oui  cout << "Tu es mort ! Relance une partie"<< endl;
-
+    fight();
     //si non
 
     wait(2000);
@@ -128,17 +130,18 @@ int main()
 
     cout << "Tu obtients " << Mine.getGold() << " or"<< endl;
 
-
+    displayWithTime("Super je te fais confiance pour la suite ! Ton objectif sera de tuer tous les monstres presents dans les mines.\nLa plus grosse mine de la region a beaucoup de monstre, il faudra faire attention");
 
     displayWithTime("Super tu as protege la mine pour les mineurs. Maintenant tu peux choisir ou aller: \nDormir a l'auberge Lebrethon \nAcheter des armes au commerce de parchemins \nAller voir derriere le commerce de parchemin \nAller combattre une autre mine\n");
 
 
-
-    // test de l'endroit ou il va
-
     string choicePlace;
     cin >> choicePlace;
 
+    //constructeur hostel
+    //construceur Merchant
+    //constructeur secretMerchant
+    //constructeur hostel
 
 
 
@@ -148,7 +151,8 @@ int main()
             displayWithTime("Vous allez vers l'");
             cout << choicePlace << endl;
 
-            //constructeur
+
+            //cure(100)
 
             break;
 
@@ -156,7 +160,8 @@ int main()
             displayWithTime("Vous allez vers le ");
             cout << choicePlace << endl;
 
-            //constructeur
+
+            //achat de l'arme
 
             break;
 
@@ -164,26 +169,25 @@ int main()
             displayWithTime("Vous avez choisi d'etre un : ");
             cout << choicePlace << endl;
 
-            //if Hero.getLevel() < 5 {
-            //displayWithTime("Tu n'a pas encore le niveau necessaire, tu dois choisir entre 'auberge', 'commerce', 'combattre'\n");
-            //cin >> choicePlace;
-
-            //}else{
-                //constructeur
-
-            //}
-
-
-
-
-
 
             break;
 
         } else if (choicePlace == "combattre") {
             displayWithTime("Vous allez ");
             cout << choicePlace << endl;
-            // fight();
+
+            // Constructeur de mine
+
+             fight();
+
+            //destructeur de mine
+
+            // jsp ou mettre le checkAlive
+            //if CheckAlive == false{
+                //displayWithTime("Vous etes mort");
+
+                //}else{
+                //continue}
 
             break;
 
@@ -208,47 +212,7 @@ int main()
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
     clearConsole();
-
-    displayWithTime("Super je te fais confiance pour la suite ! Ton objectif sera de tuer tous les monstres presents dans les mines.\nLa plus grosse mine de la region a beaucoup de monstre, il faudra faire attention");
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
