@@ -1,29 +1,112 @@
-#include "mine.h"
+#include "Mine.h"
+#include "../creature/monsters/Gobelin.h"
+#include "../creature/monsters/Orc.h"
+#include "../creature/monsters/Spider.h"
+#include "../creature/monsters/Troll.h"
+#include "../creature/monsters/Wizard.h"
+#include "../creature/monsters/Wolf.h"
 
 using namespace std;
 
 
-Mine::Mine(string name, int initiaLevel) : Building(name) {}
-
-
-int Mine::getOr() const {
-    return m_or;
+Mine::Mine(string &name, int difficulty) : Building(name) {
+    m_difficulty = difficulty;
+    for (int i =0 ; i < m_difficulty; i++) {
+        m_monsters.push_back(GenMonster());
+    }
+    m_gold = difficulty * 10;
 }
 
-int Mine::getLevel() const {
-    return m_lvl;
+Monster *Mine::GenMonster() {
+    Monster* monster;
+    int difficulty = rand()%4+1;
+    switch (rand()%6) {
+        case 0:
+            monster = new Gobelin(difficulty);
+            break;
+        case 1:
+            monster = new Orc(difficulty);
+            break;
+        case 2:
+            monster = new Spider(difficulty);
+            break;
+        case 3:
+            monster = new Troll(difficulty);
+            break;
+        case 4:
+            monster = new Wizard(difficulty);
+            break;
+        case 5:
+            monster = new Wolf(difficulty);
+            break;
+    }
+    return monster;
 }
 
-void Mine::setLevel(int newLevel) {
-    if (newLevel >= 1 && newLevel <= 3) {
-        m_lvl = newLevel;
+bool Mine::Fight(Hero *warrior) {
+    while (warrior->CheckAlive() || MonsterDead() != m_monsters.size()) {
+        //player attack
+        string input;
+        bool validInput = false;
+        Monster* creature;
+        do {
+            int i = 1;
+            for (auto &monster : m_monsters){
+                cout << i << ": " << monster->Name() << " (" << monster->get_typename(monster) << ")" << endl;
+            }
+            cout << "Which monster do you want to attack ?" << endl;
+            getline(cin, input);
+            try {
+                i = stoi(input);
+
+                if (1 <= i && i <= m_monsters.size()) {
+                    creature = m_monsters[i-1];
+                    if (creature->CheckAlive()) {
+                        validInput = true;
+                    } else {
+                        cout << "This monster is already dead" << endl;
+                    }
+                } else {
+                    cout << "Please enter a number between 1-" << m_monsters.size() << endl;
+                }
+
+            } catch (std::invalid_argument&e) {
+                cout << "Invalid input: " << input << endl
+                     << "Please enter a number between 1-" << m_monsters.size() << endl;
+                validInput = false;
+            }
+
+        } while (!validInput);
+        warrior->Attack(creature);
+        if (!creature->CheckAlive()) {
+            int xp = creature->GetDifficulty()*20;
+            warrior->AddXp(xp);
+        }
+
+        //monsters attack
+        for (auto &monster : m_monsters){
+            monster->Attack(warrior);
+            if (!warrior->CheckAlive()) {
+                break;
+            }
+        }
+    }
+    if (MonsterDead() == m_monsters.size()){
+        cout << "Congratulations, you've beaten the mine!" << endl;
+        warrior->AddGold(m_gold);
+        return true;
+    } else {
+        cout << "Game Over !" << endl;
+        return false;
     }
 }
 
-
-
-
-//void Mine::fight(Hero &warrior) {
-
-//    Hero.fight();
-//}
+int Mine::MonsterDead() {
+    int nbrDead =0;
+    for (auto &monster : m_monsters){
+        if (!monster->CheckAlive()) {
+            nbrDead ++;
+        }
+    }
+    return nbrDead;
+}

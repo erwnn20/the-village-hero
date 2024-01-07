@@ -15,8 +15,9 @@ class Creature {
 public:
     Creature();
     string Name() {return m_name;};
+    Statistics* HP() {return m_hp;};
 
-    virtual void Attack(Creature *creature) = 0;
+
     void operator<(int damages); // take damages
     int Protect();
     bool CheckAlive();

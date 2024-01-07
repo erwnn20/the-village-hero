@@ -1,29 +1,24 @@
-#ifndef MERCHANT_H
-#define MERCHANT_H
+#ifndef THE_VILLAGE_HERO_MERCHANT_H
+#define THE_VILLAGE_HERO_MERCHANT_H
 
-#include <vector>
-
-#include "Building.h"
+#include "../Building.h"
+#include "../creature/Hero.h"
 
 using namespace std;
 
 
 class Merchant : public Building {
 public:
-    Merchant(string name);
+    Merchant(string &name);
 
+    void Display();
+    void Sell(Hero *warrior);
+    static void setInventory(Hero* warrior, Armor* armor);
 
-    //void setInventory(Hero &warrior);
+protected:
+    static pair<int,Armor*> GenerateWeapon();
+    vector<pair<int,Armor*>> m_forSell;
 
 };
 
-
-
-
-
-
-
-
-
-
-#endif // MERCAHNT_H
+#endif // THE_VILLAGE_HERO_MERCHANT_H

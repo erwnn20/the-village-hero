@@ -1,16 +1,17 @@
-#ifndef HOSTEL_H
-#define HOSTEL_H
+#ifndef THE_VILLAGE_HERO_HOSTEL_H
+#define THE_VILLAGE_HERO_HOSTEL_H
 
-#include "Building.h"
+#include "../Building.h"
+#include "../creature/Hero.h"
 
 using namespace std;
 
 
 class Hostel : public Building {
 public:
-    Hostel(string name);
+    Hostel(string &name);
 
-   //void cure(Hero &warrior);
+   void Cure(Hero *warrior);
 };
 
-#endif // HOSTEL_H
+#endif // THE_VILLAGE_HERO_HOSTEL_H

@@ -23,24 +23,24 @@ map<string,Armor*> DefaultArmor(int rarity) {
     Armor *pObj;
 
     if (rarity != 0) {
-        name = "helmet";
         pObj = new Helmet((string &) "", rarity);
+        name = pObj->get_typename(pObj);
         defaultArmor[name] = pObj;
 
-        name = "chestplate";
         pObj = new Chestplate((string &) "", rarity);
+        name = pObj->get_typename(pObj);
         defaultArmor[name] = pObj;
 
-        name = "pants";
         pObj = new Pants((string &) "", rarity);
+        name = pObj->get_typename(pObj);
         defaultArmor[name] = pObj;
 
-        name = "boots";
         pObj = new Boots((string &) "", rarity);
+        name = pObj->get_typename(pObj);
         defaultArmor[name] = pObj;
 
-        name = "shield";
         pObj = new Shield((string &) "", rarity);
+        name = pObj->get_typename(pObj);
         defaultArmor[name] = pObj;
     }
 
@@ -53,26 +53,26 @@ map<string,Armor*> DefaultArmorMonster(int difficulty) {
     Armor* pObj;
 
     if ((rand()%5) < difficulty) {
-        name = "helmet";
         pObj = new Helmet((string &) "", rand() % 5 + 1);
+        name = pObj->get_typename(pObj);
         defaultArmor[name] = pObj;
     }
 
     if ((rand()%5) < difficulty) {
-        name = "chestplate";
         pObj = new Chestplate((string &) "", rand() % 5 + 1);
+        name = pObj->get_typename(pObj);
         defaultArmor[name] = pObj;
     }
 
     if ((rand()%5) < difficulty) {
-        name = "pants";
         pObj = new Pants((string &) "", rand() % 5 + 1);
+        name = pObj->get_typename(pObj);
         defaultArmor[name] = pObj;
     }
 
     if ((rand()%5) < difficulty) {
-        name = "boots";
         pObj = new Boots((string &) "", rand() % 5 + 1);
+        name = pObj->get_typename(pObj);
         defaultArmor[name] = pObj;
     }
 

@@ -1,22 +1,25 @@
-#ifndef MINE_H
-#define MINE_H
+#ifndef THE_VILLAGE_HERO_MINE_H
+#define THE_VILLAGE_HERO_MINE_H
 
-#include "Building.h"
+#include "../Building.h"
+#include "../creature/Monster.h"
 
 using namespace std;
 
 
 class Mine : public Building {
 private:
-    int m_lvl = 1;
-    int m_or = 20;
+    int m_difficulty;
+    int m_gold;
+    vector<Monster*> m_monsters;
+
+    int MonsterDead();
 
 public:
-    Mine(string name, int initiaLevel = 1);
+    Mine(string &name, int difficulty);
 
-    int getOr() const;
-    int getLevel() const;
-    void setLevel(int newLevel);
+    static Monster* GenMonster();
+    bool Fight(Hero *warrior);
 
 
 
@@ -25,17 +28,4 @@ public:
 
 };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-#endif // MINE_H
+#endif // THE_VILLAGE_HERO_MINE_H

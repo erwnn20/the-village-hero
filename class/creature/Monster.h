@@ -10,7 +10,9 @@
 class Monster : public Creature {
 public:
     Monster(int difficulty);
-    virtual void Attack(Creature *creature);
+    int GetDifficulty() {return m_difficuty->Current();};
+
+    virtual void Attack(Hero *creature);
 
 
 protected:

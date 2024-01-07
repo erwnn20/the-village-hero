@@ -1,19 +1,24 @@
-#ifndef SECRETMERCHANT_H
-#define SECRETMERCHANT_H
+#ifndef THE_VILLAGE_HERO_SECRETMERCHANT_H
+#define THE_VILLAGE_HERO_SECRETMERCHANT_H
 
-#include <vector>
-
-#include "Building.h"
+#include "../Building.h"
+#include "../creature/Hero.h"
 
 using namespace std;
 
 
 class SecretMerchant : public Building {
 public:
-    SecretMerchant(string name);
+    SecretMerchant(string &name);
 
+    void Display();
+    void Sell(Hero *warrior);
+    static void setInventory(Hero* warrior, Weapon* weapon);
 
-    //void setInventory(Hero &warrior);
+protected:
+    static pair<int,Weapon*> GenerateWeapon();
+    vector<pair<int,Weapon*>> m_forSell;
+
 
 };
 
@@ -26,4 +31,4 @@ public:
 
 
 
-#endif // SECRETMARCHANT_H
+#endif // THE_VILLAGE_HERO_SECRETMERCHANT_H

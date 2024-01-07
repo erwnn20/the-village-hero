@@ -18,7 +18,7 @@ Hero::Hero() {
 
 }
 
-void Hero::Attack(Creature * creature) {
+void Hero::Attack(Monster * creature) {
     cout << "What type of attack do you want to make ?" << endl
          << "1 : hand-to-hand  (" << m_closeAttack->Current() << " + " << m_hand->GetCloseAttack() << ")" << endl
          << "2 : ranged attack  (" << m_rangeAttack->Current() << " + " << m_hand->GetRangeAttack() << ")"  << endl
@@ -100,13 +100,123 @@ void Hero::DisplayPlayer() {
 
 }
 
+void Hero::AddXp(int xp) {
+    m_xp += xp;
+    CheckLevel();
+}
+
 void Hero::CheckLevel(){
-    m_level += m_xp /1000;
+    int levelUp = m_xp /1000;
     m_xp %= 1000;
+    LevelUp(levelUp);
+}
+
+void Hero::LevelUp(int level) {
+    if (level > 0) {
+        cout << "Level UP ! (+" << level << ")" << endl;
+        m_level += level;
+        int gold = 0;
+        int statPoint = 0;
+        while (level > 0) {
+            gold += 10;
+            statPoint += 10;
+            level--;
+        }
+        cout << "You've been cured !" << endl;
+        *m_hp << m_hp->Max();
+        cout << "You have won " << gold << " gold" << endl;
+        m_gold += gold;
+        cout << "You have " << statPoint << " stats points to allocate" << endl;
+        StatUp(statPoint);
+    }
+}
+
+void Hero::StatUp(int statPoints) {
+    string input;
+    bool validInput;
+    int nbr, wide = 15, point;
+    Statistics* stat;
+
+
+    while (statPoints > 0) {
+        if (m_agility->Current() == m_agility->Max() && m_closeAttack->Current() == m_closeAttack->Max() && m_rangeAttack->Current() == m_rangeAttack->Max() && m_magicAttack->Current() == m_magicAttack->Max() && m_defense->Current() == m_defense->Max()) {
+            cout << "All stats are already maxed out" << endl;
+            statPoints = 0;
+        } else {
+            cout << statPoints << " points remaining" << endl;
+
+            // select the stat
+            validInput = false;
+            do {
+                cout.width(wide); cout << left << "1: Agility" << left << m_agility->DisplayStr() << endl;
+                cout.width(wide); cout << left << "2: Close Attack" << left << m_closeAttack->DisplayStr() << endl;
+                cout.width(wide); cout << left << "3: Range Attack" << left << m_rangeAttack->DisplayStr() << endl;
+                cout.width(wide); cout << left << "4: Magic Attack" << left << m_magicAttack->DisplayStr() << endl;
+                cout.width(wide); cout << left << "5: Defense" << left << m_defense->DisplayStr() << endl;
+                cout << "Which stat you want to increase ?" << endl;
+                getline(cin, input);
+                try {
+                    nbr = stoi(input);
+                    switch (nbr) {
+                        case 1:
+                            stat = m_agility;
+                            break;
+                        case 2:
+                            stat = m_closeAttack;
+                            break;
+                        case 3:
+                            stat = m_rangeAttack;
+                            break;
+                        case 4:
+                            stat = m_magicAttack;
+                            break;
+                        case 5:
+                            stat = m_defense;
+                            break;
+                        default:
+                            cout << "Please enter a number between 1-5" << endl;
+                            break;
+                    }
+                    if (stat->Current() == stat->Max()) {
+                        cout << "This stat is already at its maximum, please select another." << endl;
+                    } else {
+                        validInput = true;
+                    }
+                } catch (std::invalid_argument &e) {
+                    cout << "Invalid input: " << input << endl
+                         << "Please enter a number between 1-5" << endl;
+                    validInput = false;
+                }
+            } while (!validInput);
+
+            // nbr point
+            validInput = false;
+            do {
+                cout << "How many points do you want to give this stat ?" << endl;
+                getline(cin, input);
+                try {
+                    point = stoi(input);
+
+                    if (point > statPoints || point < 0) {
+                        cout << "Please enter a number between 1-" << statPoints << endl;
+                    } else if (point > stat->Max() - stat->Current()) {
+                        point = stat->Max() - stat->Current();
+                    }
+
+                } catch (std::invalid_argument &e) {
+                    cout << "Invalid input: " << input << endl
+                         << "Please enter a number between 1-" << statPoints << endl;
+                    validInput = false;
+                }
+            } while (!validInput);
+            statPoints -= point;
+            *stat < point;
+        }
+    }
 }
 
 void Hero::Cure(int hp) {
-    m_hp += hp;
+    *m_hp < hp;
 }
 
 void Hero::ChangeWeapon() {
@@ -131,12 +241,10 @@ void Hero::ChangeWeapon() {
     }
     cout << endl;
 
-    cout << "What weapon do you want to take ? (0 to not change)" << endl;
     string input;
-    getline(cin, input);
-
     bool validInput = false;
     do {
+        cout << "What weapon do you want to take ? (0 to abort)" << endl;
         getline(cin, input);
         if (input.empty() || input == "0") {
             cout << "Weapon hasn't changed" << endl;
@@ -148,7 +256,7 @@ void Hero::ChangeWeapon() {
                 if (1 <= i && i <= m_inventory.size()) {
                     m_inventory.push_back(m_hand);
                     m_hand = m_inventory[i-1];
-                    cout << "Weapon changed !" << endl << "New Weapon : " << m_hand->GetName();
+                    cout << "Weapon changed !" << endl << "New Weapon : " << m_hand->GetName() << endl;
                     validInput = true;
                 } else {
                     cout << "Please enter a number between 1-" << m_inventory.size() << endl;
@@ -159,7 +267,31 @@ void Hero::ChangeWeapon() {
                      << "Please enter a number between 1-" << m_inventory.size() << endl;
                 validInput = false;
             }
-            cout << validInput << endl;
+            
         }
     } while (!validInput);
+}
+
+bool Hero::UseGold(int price) {
+    int gold = m_gold - price;
+    if (gold < 0) {
+        cout << "Not enough gold !  current : " << m_gold << ", needed : " << price << endl;
+        return false;
+    } else {
+        m_gold = gold;
+        return true;
+    }
+}
+
+void Hero::AddInventory(Weapon *weapon) {
+    m_inventory.push_back(weapon);
+}
+
+void Hero::AddArmor(Armor *armor) {
+    m_armor[get_typename(armor)] = armor;
+}
+
+void Hero::AddGold(int gold) {
+    m_gold += gold;
+
 }

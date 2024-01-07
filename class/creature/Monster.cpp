@@ -12,7 +12,7 @@ Monster::Monster(int difficulty) {
     m_statsGrid = {0,0.15,0.2,0.25,0.3};
 }
 
-void Monster::Attack(Creature * creature) {
+void Monster::Attack(Hero * creature) {
     int closeAttack = m_closeAttack->Current() + m_hand->GetCloseAttack();
     int rangeAttack = m_rangeAttack->Current() + m_hand->GetRangeAttack();
     int magicAttack = m_magicAttack->Current() + m_hand->GetMagicAttack();
