@@ -69,8 +69,8 @@ add_executable(the_village_hero
         class/building/Hostel.h
         class/building/Merchant.cpp
         class/building/Merchant.h
-        class/building/mine.cpp
-        class/building/mine.h
+        class/building/Mine.cpp
+        class/building/Mine.h
         class/building/SecretMerchant.cpp
         class/building/SecretMerchant.h
 
