@@ -3,12 +3,13 @@
 //
 
 #include "Bow.h"
+#include "../../../functions.h"
 
 Bow::Bow(const string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {
-        // generer un nom aleatoire
+        m_name = choiceName("../../../files/Bow.txt");
     }
 
     //durability
@@ -23,6 +24,8 @@ Bow::Bow(const string &name, int rarity) : Weapon(rarity) {
 
     //magic
     m_magicAttack = 0;
+
+    m_arrows = 50;
 }
 
 void Bow::SetArrow(short nbr) {

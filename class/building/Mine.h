@@ -12,20 +12,16 @@ private:
     int m_difficulty;
     int m_gold;
     vector<Monster*> m_monsters;
+    bool m_defeated;
 
     int MonsterDead();
 
 public:
-    Mine(string &name, int difficulty);
+    Mine(int difficulty);
 
     static Monster* GenMonster();
     bool Fight(Hero *warrior);
-
-
-
-    //void fight(Hero &warrior);
-
-
+    bool Defeated() {return m_defeated;};
 };
 
 #endif // THE_VILLAGE_HERO_MINE_H

@@ -3,12 +3,13 @@
 //
 
 #include "Mace.h"
+#include "../../../functions.h"
 
 Mace::Mace(const string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {
-        // generer un nom aleatoire
+        m_name = choiceName("../../../files/Mace.txt");
     }
 
     //durability

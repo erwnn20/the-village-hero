@@ -11,6 +11,8 @@
 class Hero : public Creature {
 public:
     Hero();
+    void DisplayPlayer();
+    int Gold() const {return m_gold;};
 
     void AddXp (int xp);
     void Cure(int hp);
@@ -18,13 +20,14 @@ public:
     void AddInventory(Weapon* weapon);
     void AddArmor(Armor* armor);
 
-    bool CheckAlive();
-
     void Attack(Monster *creature);
     bool UseGold(int price);
     void AddGold(int gold);
 
-    void DisplayPlayer();
+    // j'ai du creer ces fonction elles n'etaient pa reconnue dans la class Hero mais je ne trouve pas pourquoi
+    int Protect();
+    void operator<(int damages);
+    string Name();
 
 protected:
     int m_xp;
@@ -36,7 +39,6 @@ private:
     void CheckLevel();
     void LevelUp(int level);
     void StatUp(int statPoints);
-
 
 
 };

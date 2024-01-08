@@ -5,6 +5,7 @@
 #ifndef THE_VILLAGE_HERO_MONSTER_H
 #define THE_VILLAGE_HERO_MONSTER_H
 #include "../Creature.h"
+#include "Hero.h"
 
 
 class Monster : public Creature {
@@ -12,11 +13,11 @@ public:
     Monster(int difficulty);
     int GetDifficulty() {return m_difficuty->Current();};
 
-    virtual void Attack(Hero *creature);
+    void Attack(Hero *hero);
 
 
 protected:
-    Statistics* m_difficuty;
+    Statistics* m_difficuty{};
 
     float StatsGrid(int difficulty);
 

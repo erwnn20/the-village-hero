@@ -7,6 +7,8 @@
 #include <iostream>
 #include <vector>
 #include "Statistics.h"
+//#include "item/Weapon.h"
+//#include "item/Armor.h"
 
 using namespace std;
 

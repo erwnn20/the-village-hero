@@ -4,10 +4,9 @@
 
 #include "Hero.h"
 
-Hero::Hero() {
+Hero::Hero() : Creature(){
     m_hp->SetMax(100);
     *m_hp << m_hp->Max();
-
 
     m_xp = 0;
     m_level = 0;
@@ -19,14 +18,15 @@ Hero::Hero() {
 }
 
 void Hero::Attack(Monster * creature) {
-    cout << "What type of attack do you want to make ?" << endl
-         << "1 : hand-to-hand  (" << m_closeAttack->Current() << " + " << m_hand->GetCloseAttack() << ")" << endl
-         << "2 : ranged attack  (" << m_rangeAttack->Current() << " + " << m_hand->GetRangeAttack() << ")"  << endl
-         << "3 : magic attack  (" << m_magicAttack->Current() << " + " << m_hand->GetMagicAttack() << ")"  << endl;
+
     int damages = 0;
     bool validInput = false;
     string input;
     do {
+        cout << "What type of attack do you want to make ?" << endl
+             << "1 : hand-to-hand  (" << m_closeAttack->Current() << " + " << m_hand->GetCloseAttack() << ")" << endl
+             << "2 : ranged attack  (" << m_rangeAttack->Current() << " + " << m_hand->GetRangeAttack() << ")"  << endl
+             << "3 : magic attack  (" << m_magicAttack->Current() << " + " << m_hand->GetMagicAttack() << ")"  << endl;
         getline(cin, input);
         try {
             stoi(input);
@@ -294,4 +294,16 @@ void Hero::AddArmor(Armor *armor) {
 void Hero::AddGold(int gold) {
     m_gold += gold;
 
+}
+
+int Hero::Protect() {
+    return Creature::Protect();
+}
+
+void Hero::operator<(int damages) {
+    Creature::operator<(damages);
+}
+
+string Hero::Name() {
+    return Creature::Name();
 }

@@ -4,12 +4,15 @@
 #include "../item/armors/Helmet.h"
 #include "../item/armors/Pants.h"
 #include "../item/armors/Shield.h"
+#include "../../functions.h"
 
 using namespace std;
 
 
-Merchant::Merchant(string &name) : Building(name) {
-    int nbrItem = rand()%5+1;
+Merchant::Merchant() : Building() {
+    m_name = choiceName("../../files/Merchant.txt");
+
+    int nbrItem = 5;
     while (nbrItem > 0) {
         m_forSell.push_back(GenerateWeapon());
         nbrItem--;
@@ -78,6 +81,7 @@ void Merchant::Sell(Hero *warrior) {
                         setInventory(warrior,m_forSell[i-1].second);
                         cout << m_forSell[i-1].second->GetName() << "purchased and added to armor !" << endl;
                         m_forSell.erase(m_forSell.begin()+i-1);
+                        m_forSell.push_back(GenerateWeapon());
                         validInput = true;
                     }
                 } else {

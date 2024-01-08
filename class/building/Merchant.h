@@ -9,10 +9,10 @@ using namespace std;
 
 class Merchant : public Building {
 public:
-    Merchant(string &name);
+    Merchant();
 
-    void Display();
     void Sell(Hero *warrior);
+    void Display();
     static void setInventory(Hero* warrior, Armor* armor);
 
 protected:

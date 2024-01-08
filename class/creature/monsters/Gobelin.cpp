@@ -4,8 +4,12 @@
 
 #include "Gobelin.h"
 #include "../../item/weapons/Dagger.h"
+#include "../../../functions.h"
+
 
 Gobelin::Gobelin(int difficulty) : Monster(difficulty) {
+    m_name = choiceName("../../../files/Gobelin.txt");
+
     //hp
     m_hp->SetMax(m_difficuty->Current() * 10);
     *m_hp << m_hp->Max();

@@ -12,7 +12,7 @@ protected:
     string m_name;
 
 public:
-    Building(string &name);
+    Building();
 
     string getName() const;
 };

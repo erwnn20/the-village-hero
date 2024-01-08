@@ -9,9 +9,9 @@ using namespace std;
 
 class Hostel : public Building {
 public:
-    Hostel(string &name);
+    Hostel();
 
-   void Cure(Hero *warrior);
+    void Cure(Hero *warrior);
 };
 
 #endif // THE_VILLAGE_HERO_HOSTEL_H

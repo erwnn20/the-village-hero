@@ -73,5 +73,11 @@ add_executable(the_village_hero
         class/building/Mine.h
         class/building/SecretMerchant.cpp
         class/building/SecretMerchant.h
+        class/Village.cpp
+        class/Village.h
+        functions.cpp
+        functions.h
+        class/Game.cpp
+        class/Game.h
 
 )

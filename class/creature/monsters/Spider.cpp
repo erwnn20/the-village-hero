@@ -3,9 +3,12 @@
 //
 
 #include "Spider.h"
-#include "../../item/Weapon.h"
+#include "../../../functions.h"
 
-Spider::Spider(int difficulty) : Monster(difficulty) {//hp
+Spider::Spider(int difficulty) : Monster(difficulty) {
+    m_name = choiceName("../../../files/Spider.txt");
+
+    //hp
     m_hp->SetMax(m_difficuty->Current() * 8);
     *m_hp << m_hp->Max();
 

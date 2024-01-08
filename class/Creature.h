@@ -4,17 +4,17 @@
 
 #ifndef THE_VILLAGE_HERO_CREATURE_H
 #define THE_VILLAGE_HERO_CREATURE_H
-#include <string>
-#include <map>
-#include "Statistics.h"
-#include "item/Armor.h"
-#include "item/Weapon.h"
 
+#include <map>
+//#include "Item.h"
+#include "Statistics.h"
+#include "item/Weapon.h"
+#include "item/Armor.h"
 
 class Creature {
 public:
     Creature();
-    string Name() {return m_name;};
+    std::string Name() {return m_name;};
     Statistics* HP() {return m_hp;};
 
 
@@ -26,15 +26,16 @@ public:
 
 
 protected:
-    string m_name;
+    std::string m_name;
     Statistics* m_hp{};
     Statistics* m_agility{};
     Statistics* m_closeAttack{};
     Statistics* m_rangeAttack{};
     Statistics* m_magicAttack{};
     Statistics* m_defense{};
-    map<string,Armor*> m_armor;
+    std::map<std::string,Armor*> m_armor;
     Weapon* m_hand{};
+
 
 };
 

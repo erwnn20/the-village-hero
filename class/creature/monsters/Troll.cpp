@@ -4,8 +4,12 @@
 
 #include "Troll.h"
 #include "../../item/weapons/Mace.h"
+#include "../../../functions.h"
 
-Troll::Troll(int difficulty) : Monster(difficulty) {//hp
+Troll::Troll(int difficulty) : Monster(difficulty) {
+    m_name = choiceName("../../../files/Troll.txt");
+
+    //hp
     m_hp->SetMax(m_difficuty->Current() * 35);
     *m_hp << m_hp->Max();
 

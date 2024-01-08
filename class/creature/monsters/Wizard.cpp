@@ -4,8 +4,12 @@
 
 #include "Wizard.h"
 #include "../../item/weapons/MagicWand.h"
+#include "../../../functions.h"
 
-Wizard::Wizard(int difficulty) : Monster(difficulty) {//hp
+Wizard::Wizard(int difficulty) : Monster(difficulty) {
+    m_name = choiceName("../../../files/Wizard.txt");
+
+    //hp
     m_hp->SetMax(m_difficuty->Current() * 25);
     *m_hp << m_hp->Max();
 

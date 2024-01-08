@@ -3,12 +3,13 @@
 //
 
 #include "Helmet.h"
+#include "../../../functions.h"
 
 Helmet::Helmet(const std::string &name, int rarity) : Armor(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {
-        // generer un nom aleatoire
+        m_name = choiceName("../../../files/Helmet.txt");
     }
 
     //durability

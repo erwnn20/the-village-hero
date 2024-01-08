@@ -1,4 +1,5 @@
 #include "Mine.h"
+#include "../../functions.h"
 #include "../creature/monsters/Gobelin.h"
 #include "../creature/monsters/Orc.h"
 #include "../creature/monsters/Spider.h"
@@ -9,12 +10,16 @@
 using namespace std;
 
 
-Mine::Mine(string &name, int difficulty) : Building(name) {
+Mine::Mine(int difficulty) : Building() {
+    m_name = choiceName("../../files/Mine.txt");
+
     m_difficulty = difficulty;
     for (int i =0 ; i < m_difficulty; i++) {
         m_monsters.push_back(GenMonster());
     }
     m_gold = difficulty * 10;
+
+    m_defeated = false;
 }
 
 Monster *Mine::GenMonster() {
@@ -94,6 +99,7 @@ bool Mine::Fight(Hero *warrior) {
     if (MonsterDead() == m_monsters.size()){
         cout << "Congratulations, you've beaten the mine!" << endl;
         warrior->AddGold(m_gold);
+        m_defeated = true;
         return true;
     } else {
         cout << "Game Over !" << endl;
@@ -110,3 +116,5 @@ int Mine::MonsterDead() {
     }
     return nbrDead;
 }
+
+

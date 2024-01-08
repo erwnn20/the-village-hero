@@ -3,7 +3,7 @@
 using namespace std;
 
 
-Building::Building(string &name) : m_name(name) {}
+Building::Building(){}
 
 
 string Building::getName() const {

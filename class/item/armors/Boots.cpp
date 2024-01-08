@@ -3,12 +3,13 @@
 //
 
 #include "Boots.h"
+#include "../../../functions.h"
 
 Boots::Boots(const string &name, int rarity) : Armor(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {
-        // generer un nom aleatoire
+        m_name = choiceName("../../../files/Boots.txt");
     }
 
     //durability

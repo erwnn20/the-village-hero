@@ -4,8 +4,13 @@
 
 #include "Orc.h"
 #include "../../item/weapons/Mace.h"
+#include "../../../functions.h"
 
-Orc::Orc(int difficulty) : Monster(difficulty) {//hp
+Orc::Orc(int difficulty) : Monster(difficulty) {
+    m_name = choiceName("../../../files/Orc.txt");
+
+
+    //hp
     m_hp->SetMax(m_difficuty->Current() * 30);
     *m_hp << m_hp->Max();
 

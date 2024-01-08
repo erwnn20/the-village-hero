@@ -4,8 +4,12 @@
 
 #include "Wolf.h"
 #include "../../item/Weapon.h"
+#include "../../../functions.h"
 
-Wolf::Wolf(int difficulty) : Monster(difficulty) {//hp
+Wolf::Wolf(int difficulty) : Monster(difficulty) {
+    m_name = choiceName("../../../files/Wolf.txt");
+
+    //hp
     m_hp->SetMax(m_difficuty->Current() * 9);
     *m_hp << m_hp->Max();
 

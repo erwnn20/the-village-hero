@@ -9,7 +9,7 @@ using namespace std;
 
 class SecretMerchant : public Building {
 public:
-    SecretMerchant(string &name);
+    SecretMerchant();
 
     void Display();
     void Sell(Hero *warrior);

@@ -5,11 +5,14 @@
 #include "../item/weapons/Mace.h"
 #include "../item/weapons/MagicWand.h"
 #include "../item/weapons/Sword.h"
+#include "../../functions.h"
 
 using namespace std;
 
-SecretMerchant::SecretMerchant(string &name) : Building(name) {
-    int nbrItem = rand()%5+1;
+SecretMerchant::SecretMerchant() : Building() {
+    m_name = choiceName("../../files/SecretMerchant.txt");
+
+    int nbrItem = 5;
     while (nbrItem > 0) {
         m_forSell.push_back(GenerateWeapon());
         nbrItem--;
@@ -83,6 +86,7 @@ void SecretMerchant::Sell(Hero *warrior) {
                         setInventory(warrior,m_forSell[i-1].second);
                         cout << m_forSell[i-1].second->GetName() << "purchased and added to inventory !" << endl;
                         m_forSell.erase(m_forSell.begin()+i-1);
+                        m_forSell.push_back(GenerateWeapon());
                         validInput = true;
                     }
                 } else {
