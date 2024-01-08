@@ -7,6 +7,7 @@
 
 #include <vector>
 #include "../Creature.h"
+#include "Monster.h"
 
 
 class Hero : public Creature {

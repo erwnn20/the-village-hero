@@ -31,7 +31,7 @@ void Monster::Attack(Creature* hero) {
     damages = (damages <= 0) ? 0 : damages;
 
     *hero < damages; //creature take damages
-    cout << hero->Name()<< " inflicted "<< damages << " damage on you" << endl << endl;
+    cout << m_name << " inflicted "<< damages << " damage on you" << endl << endl;
 
 }
 

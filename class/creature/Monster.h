@@ -5,8 +5,8 @@
 #ifndef THE_VILLAGE_HERO_MONSTER_H
 #define THE_VILLAGE_HERO_MONSTER_H
 
+#include <vector>
 #include "../Creature.h"
-#include "Hero.h"
 
 
 class Monster : public Creature {

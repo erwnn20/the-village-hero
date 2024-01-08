@@ -50,7 +50,7 @@ Monster *Mine::GenMonster() {
 }
 
 bool Mine::Fight(Hero *warrior) {
-    while (warrior->CheckAlive() || MonsterDead() != m_monsters.size()) {
+    while (true) {
         //player attack
         string input;
         bool validInput = false;
@@ -59,6 +59,7 @@ bool Mine::Fight(Hero *warrior) {
             int i = 1;
             for (auto &monster : m_monsters){
                 cout << i << ": " << monster->Name() << " (" << get_typename(monster) << ")" << endl;
+                i++;
             }
             cout << "Which monster do you want to attack ?" << endl;
             getline(cin, input);
@@ -93,18 +94,19 @@ bool Mine::Fight(Hero *warrior) {
         for (auto &monster : m_monsters){
             monster->Attack(warrior);
             if (!warrior->CheckAlive()) {
-                break;
+                cout << "Game Over !" << endl;
+                return false;
             }
         }
-    }
-    if (MonsterDead() == m_monsters.size()){
-        cout << "Congratulations, you've beaten the mine!" << endl;
-        warrior->AddGold(m_gold);
-        m_defeated = true;
-        return true;
-    } else {
-        cout << "Game Over !" << endl;
-        return false;
+        cout << "monster dead : " << MonsterDead() << "/" << m_monsters.size() << endl;
+        cout << "player : " << warrior->CheckAlive() << endl;
+
+        if (MonsterDead() == m_monsters.size()){
+            cout << "Congratulations, you've beaten the mine!" << endl;
+            warrior->AddGold(m_gold);
+            m_defeated = true;
+            return true;
+        }
     }
 }
 

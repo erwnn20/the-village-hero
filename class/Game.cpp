@@ -212,11 +212,11 @@ int Game::CheckMine() {
 
 void Game::changeWeapon() {
     string input;
-    clearConsole();
     while (true) {
         displayWithTime("Want to change the weapons you use ? [y/N]\n");
         getline(cin, input);
         if (input == "yes" || input == "YES" || input == "y" || input == "Y") {
+            clearConsole();
             m_player->ChangeWeapon();
             return;
         } else if (input == "no" || input == "NO" || input == "n" || input == "N" || input.empty()) {
