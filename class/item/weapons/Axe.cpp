@@ -5,7 +5,7 @@
 #include "Axe.h"
 #include "../../../functions.h"
 
-Axe::Axe(const string &name, int rarity) : Weapon(rarity) {
+Axe::Axe(const std::string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {

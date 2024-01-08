@@ -1,9 +1,5 @@
-#include <string>
 #include "Hostel.h"
 #include "../../functions.h"
-
-
-using namespace std;
 
 
 Hostel::Hostel() : Building() {

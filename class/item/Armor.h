@@ -4,25 +4,27 @@
 
 #ifndef THE_VILLAGE_HERO_ARMOR_H
 #define THE_VILLAGE_HERO_ARMOR_H
+
 #include <map>
+#include <string>
 #include "../Item.h"
-#include "../creature/Hero.h"
 
 
 class Armor : public Item {
 public:
-    Armor(int rarity, int durability = 1, int defense = 0);
-    int GetDefense() {return m_defense;};
+    explicit Armor(int rarity, int durability = 1, int defense = 0);
+    int GetDefense() const {return m_defense;};
 
     void Display(int wide);
+    template <typename T> std::string get_typename(T& object);
 
 protected:
     int m_defense;
 
 };
 
-map<string,Armor*> DefaultArmor(int rarity = 0);
-map<string,Armor*> DefaultArmorMonster(int difficulty);
+std::map<std::string,Armor*> DefaultArmor(int rarity = 0);
+std::map<std::string,Armor*> DefaultArmorMonster(int difficulty);
 
 
 #endif //THE_VILLAGE_HERO_ARMOR_H

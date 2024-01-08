@@ -4,25 +4,28 @@
 
 #ifndef THE_VILLAGE_HERO_MONSTER_H
 #define THE_VILLAGE_HERO_MONSTER_H
+
 #include "../Creature.h"
 #include "Hero.h"
 
 
 class Monster : public Creature {
 public:
-    Monster(int difficulty);
-    int GetDifficulty() {return m_difficuty->Current();};
+    explicit Monster(int difficulty);
+    int GetDifficulty() {return m_difficulty->Current();};
 
-    void Attack(Hero *hero);
+    void Attack(Creature *hero);
+
+    template <typename T> std::string get_typename(T& object);
 
 
 protected:
-    Statistics* m_difficuty{};
+    Statistics* m_difficulty{};
 
     float StatsGrid(int difficulty);
 
 private:
-    vector<float> m_statsGrid;
+    std::vector<float> m_statsGrid;
 
 };
 

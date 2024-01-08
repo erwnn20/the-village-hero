@@ -1,11 +1,11 @@
 #include "SecretMerchant.h"
+#include "../../functions.h"
 #include "../item/weapons/Axe.h"
 #include "../item/weapons/Bow.h"
 #include "../item/weapons/Dagger.h"
 #include "../item/weapons/Mace.h"
 #include "../item/weapons/MagicWand.h"
 #include "../item/weapons/Sword.h"
-#include "../../functions.h"
 
 using namespace std;
 

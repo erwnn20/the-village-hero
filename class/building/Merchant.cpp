@@ -1,12 +1,10 @@
 #include "Merchant.h"
+#include "../../functions.h"
 #include "../item/armors/Boots.h"
 #include "../item/armors/Chestplate.h"
 #include "../item/armors/Helmet.h"
 #include "../item/armors/Pants.h"
 #include "../item/armors/Shield.h"
-#include "../../functions.h"
-
-using namespace std;
 
 
 Merchant::Merchant() : Building() {

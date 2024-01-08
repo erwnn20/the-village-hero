@@ -5,6 +5,7 @@
 #include "Warrior.h"
 #include "../../item/weapons/Sword.h"
 
+
 Warrior::Warrior() {
     //agility
     m_agility->SetMax(55);

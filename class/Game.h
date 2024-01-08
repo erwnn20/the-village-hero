@@ -21,10 +21,12 @@ private:
     void weapon();
     short mine();
     int CheckMine();
+    void changeWeapon();
 
 
     Village* m_village;
     Hero* m_player;
+    Hero m_player2;
 
 };
 

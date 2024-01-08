@@ -5,7 +5,7 @@
 #include "Archer.h"
 #include "../../item/weapons/Bow.h"
 
-Archer::Archer() {
+Archer::Archer() : Hero() {
     //agility
     m_agility->SetMax(75);
     *m_agility << 15;

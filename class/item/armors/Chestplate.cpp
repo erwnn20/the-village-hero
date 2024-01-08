@@ -5,7 +5,7 @@
 #include "Chestplate.h"
 #include "../../../functions.h"
 
-Chestplate::Chestplate(const string &name, int rarity) : Armor(rarity){
+Chestplate::Chestplate(const std::string &name, int rarity) : Armor(rarity){
     if (!name.empty()) {
         m_name = name;
     } else {

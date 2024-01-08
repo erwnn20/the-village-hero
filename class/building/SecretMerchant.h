@@ -4,8 +4,6 @@
 #include "../Building.h"
 #include "../creature/Hero.h"
 
-using namespace std;
-
 
 class SecretMerchant : public Building {
 public:
@@ -16,8 +14,8 @@ public:
     static void setInventory(Hero* warrior, Weapon* weapon);
 
 protected:
-    static pair<int,Weapon*> GenerateWeapon();
-    vector<pair<int,Weapon*>> m_forSell;
+    static std::pair<int,Weapon*> GenerateWeapon();
+    std::vector<std::pair<int,Weapon*>> m_forSell;
 
 
 };

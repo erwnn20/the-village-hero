@@ -6,10 +6,11 @@
 #define THE_VILLAGE_HERO_CREATURE_H
 
 #include <map>
-//#include "Item.h"
+#include <string>
+#include <cxxabi.h>
 #include "Statistics.h"
-#include "item/Weapon.h"
 #include "item/Armor.h"
+#include "item/Weapon.h"
 
 class Creature {
 public:
@@ -22,7 +23,7 @@ public:
     int Protect();
     bool CheckAlive();
 
-    template <typename T> char* get_typename(T& object);
+//    template <typename T> char* get_typename(T& object);
 
 
 protected:
@@ -35,7 +36,6 @@ protected:
     Statistics* m_defense{};
     std::map<std::string,Armor*> m_armor;
     Weapon* m_hand{};
-
 
 };
 

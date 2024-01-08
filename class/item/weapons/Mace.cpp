@@ -5,7 +5,7 @@
 #include "Mace.h"
 #include "../../../functions.h"
 
-Mace::Mace(const string &name, int rarity) : Weapon(rarity) {
+Mace::Mace(const std::string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {

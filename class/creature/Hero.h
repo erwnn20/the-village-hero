@@ -4,8 +4,9 @@
 
 #ifndef THE_VILLAGE_HERO_HERO_H
 #define THE_VILLAGE_HERO_HERO_H
+
+#include <vector>
 #include "../Creature.h"
-#include "Monster.h"
 
 
 class Hero : public Creature {
@@ -20,20 +21,17 @@ public:
     void AddInventory(Weapon* weapon);
     void AddArmor(Armor* armor);
 
-    void Attack(Monster *creature);
+    void Attack(Creature *creature);
     bool UseGold(int price);
     void AddGold(int gold);
 
-    // j'ai du creer ces fonction elles n'etaient pa reconnue dans la class Hero mais je ne trouve pas pourquoi
-    int Protect();
-    void operator<(int damages);
-    string Name();
+    template <typename T> std::string get_typename(T& object);
 
 protected:
     int m_xp;
     int m_level;
     int m_gold;
-    vector<Weapon*> m_inventory;
+    std::vector<Weapon*> m_inventory;
 
 private:
     void CheckLevel();

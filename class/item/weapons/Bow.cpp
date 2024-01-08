@@ -5,7 +5,7 @@
 #include "Bow.h"
 #include "../../../functions.h"
 
-Bow::Bow(const string &name, int rarity) : Weapon(rarity) {
+Bow::Bow(const std::string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {
@@ -24,10 +24,4 @@ Bow::Bow(const string &name, int rarity) : Weapon(rarity) {
 
     //magic
     m_magicAttack = 0;
-
-    m_arrows = 50;
-}
-
-void Bow::SetArrow(short nbr) {
-    m_arrows += nbr;
 }

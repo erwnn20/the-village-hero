@@ -4,14 +4,12 @@
 #include "../Building.h"
 #include "../creature/Hero.h"
 
-using namespace std;
-
 
 class Hostel : public Building {
 public:
     Hostel();
 
-    void Cure(Hero *warrior);
+    static void Cure(Hero *warrior);
 };
 
 #endif // THE_VILLAGE_HERO_HOSTEL_H

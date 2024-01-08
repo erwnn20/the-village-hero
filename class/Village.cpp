@@ -3,13 +3,7 @@
 //
 
 #include "Village.h"
-#include "building/Hostel.h"
-#include "building/Merchant.h"
-#include "building/Mine.h"
-#include "building/SecretMerchant.h"
 #include "../functions.h"
-
-
 
 Village::Village() {
     choiceName("../files/Village.txt");

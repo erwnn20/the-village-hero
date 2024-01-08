@@ -4,6 +4,7 @@
 
 #ifndef THE_VILLAGE_HERO_MAGICIAN_H
 #define THE_VILLAGE_HERO_MAGICIAN_H
+
 #include "../Hero.h"
 
 

@@ -5,7 +5,7 @@
 #include "Dagger.h"
 #include "../../../functions.h"
 
-Dagger::Dagger(const string &name, int rarity) : Weapon(rarity) {
+Dagger::Dagger(const std::string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {

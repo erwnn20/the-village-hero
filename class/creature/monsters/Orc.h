@@ -4,12 +4,13 @@
 
 #ifndef THE_VILLAGE_HERO_ORC_H
 #define THE_VILLAGE_HERO_ORC_H
+
 #include "../Monster.h"
 
 
 class Orc : public Monster {
 public:
-    Orc(int difficulty);
+    explicit Orc(int difficulty);
 
 };
 

@@ -5,6 +5,7 @@
 #include "Magician.h"
 #include "../../item/weapons/MagicWand.h"
 
+
 Magician::Magician() {
     //agility
     m_agility->SetMax(75);

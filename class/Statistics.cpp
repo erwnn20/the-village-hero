@@ -3,7 +3,6 @@
 //
 
 #include "Statistics.h"
-#include <string>
 
 Statistics::Statistics(int current, int max) {
     this->current = current;
@@ -36,6 +35,6 @@ int Statistics::Current() const {
     return current;
 }
 
-std::string Statistics::DisplayStr(){
+std::string Statistics::DisplayStr() const{
     return std::to_string(current) + "/" + std::to_string(max);
 }

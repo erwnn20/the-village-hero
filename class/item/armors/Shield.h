@@ -4,12 +4,13 @@
 
 #ifndef THE_VILLAGE_HERO_SHIELD_H
 #define THE_VILLAGE_HERO_SHIELD_H
+
 #include "../Armor.h"
 
 
 class Shield : public Armor {
 public:
-    Shield(const string &name = "", int rarity = -1);
+    explicit Shield(const std::string &name = "", int rarity = -1);
 };
 
 

@@ -3,7 +3,6 @@
 //
 
 #include "Item.h"
-#include <cxxabi.h>
 
 Item::Item(int rarity) {
     if (rarity == -1) {
@@ -29,6 +28,9 @@ Item::Item(int rarity) {
         case 15:
             m_rarity = 5;
             break;
+        default:
+            m_rarity = 0;
+            break;
     }
 
     m_broken = false;
@@ -52,8 +54,4 @@ void Item::CheckStatus() {
     } else {
         m_broken = false;
     }
-}
-
-template <typename T> char* Item::get_typename(T& object){
-    return abi::__cxa_demangle(typeid(object).name(), 0, 0, 0);
 }

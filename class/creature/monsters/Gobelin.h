@@ -4,15 +4,16 @@
 
 #ifndef THE_VILLAGE_HERO_GOBELIN_H
 #define THE_VILLAGE_HERO_GOBELIN_H
+
 #include "../Monster.h"
 
 
 class Gobelin : public Monster {
 public:
-    Gobelin(int difficulty);
+    explicit Gobelin(int difficulty);
 
 private:
-    int m_gold;
+//    int m_gold;
 
 };
 

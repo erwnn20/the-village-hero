@@ -5,14 +5,16 @@
 #include "Monster.h"
 #include <algorithm>
 
+using namespace std;
+
 Monster::Monster(int difficulty) : Creature() {
-    m_difficuty->SetMax(4);
-    *m_difficuty << difficulty;
+    m_difficulty->SetMax(4);
+    *m_difficulty << difficulty;
 
     m_statsGrid = {0,0.15,0.2,0.25,0.3};
 }
 
-void Monster::Attack(Hero * hero) {
+void Monster::Attack(Creature* hero) {
     int closeAttack = m_closeAttack->Current() + m_hand->GetCloseAttack();
     int rangeAttack = m_rangeAttack->Current() + m_hand->GetRangeAttack();
     int magicAttack = m_magicAttack->Current() + m_hand->GetMagicAttack();
@@ -27,4 +29,8 @@ void Monster::Attack(Hero * hero) {
 
 float Monster::StatsGrid(int difficulty) {
     return m_statsGrid[difficulty];
+}
+
+template <typename T> std::string Monster::get_typename(T& object){
+    return abi::__cxa_demangle(typeid(object).name(), nullptr, nullptr, nullptr);
 }

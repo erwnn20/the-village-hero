@@ -3,7 +3,8 @@
 //
 
 #include "Creature.h"
-#include <cxxabi.h>
+
+using namespace std;
 
 Creature::Creature() = default;
 
@@ -36,6 +37,6 @@ int Creature::Protect() {
     return protection;
 }
 
-template <typename T> char* Creature::get_typename(T& object){
-    return abi::__cxa_demangle(typeid(object).name(), nullptr, nullptr, nullptr);
-}
+//template <typename T> char* Creature::get_typename(T& object){
+//    return abi::__cxa_demangle(typeid(object).name(), nullptr, nullptr, nullptr);
+//}

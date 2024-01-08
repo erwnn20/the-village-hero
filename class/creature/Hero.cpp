@@ -4,6 +4,8 @@
 
 #include "Hero.h"
 
+using namespace std;
+
 Hero::Hero() : Creature(){
     m_hp->SetMax(100);
     *m_hp << m_hp->Max();
@@ -17,7 +19,7 @@ Hero::Hero() : Creature(){
 
 }
 
-void Hero::Attack(Monster * creature) {
+void Hero::Attack(Creature * creature) {
 
     int damages = 0;
     bool validInput = false;
@@ -296,14 +298,6 @@ void Hero::AddGold(int gold) {
 
 }
 
-int Hero::Protect() {
-    return Creature::Protect();
-}
-
-void Hero::operator<(int damages) {
-    Creature::operator<(damages);
-}
-
-string Hero::Name() {
-    return Creature::Name();
+template <typename T> std::string Hero::get_typename(T& object){
+    return abi::__cxa_demangle(typeid(object).name(), nullptr, nullptr, nullptr);
 }

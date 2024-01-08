@@ -4,13 +4,13 @@
 
 #ifndef THE_VILLAGE_HERO_BOOTS_H
 #define THE_VILLAGE_HERO_BOOTS_H
-#include "../Armor.h"
 
+#include "../Armor.h"
 
 class Boots : public Armor {
 public:
-    Boots(const string &name = "", int rarity = -1);
-    int GetAgility() {return m_agility;};
+    explicit Boots(const std::string &name = "", int rarity = -1);
+//    int GetAgility() const {return m_agility;};
 
 private:
     int m_agility;

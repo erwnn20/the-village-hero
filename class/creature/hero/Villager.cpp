@@ -4,6 +4,7 @@
 
 #include "Villager.h"
 
+
 Villager::Villager() {
     // gold
     m_gold = 100;

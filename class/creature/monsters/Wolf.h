@@ -4,12 +4,13 @@
 
 #ifndef THE_VILLAGE_HERO_WOLF_H
 #define THE_VILLAGE_HERO_WOLF_H
+
 #include "../Monster.h"
 
 
 class Wolf : public Monster {
 public:
-    Wolf(int difficulty);
+    explicit Wolf(int difficulty);
 
 };
 

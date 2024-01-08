@@ -4,12 +4,13 @@
 
 #ifndef THE_VILLAGE_HERO_DAGGER_H
 #define THE_VILLAGE_HERO_DAGGER_H
+
 #include "../Weapon.h"
 
 
 class Dagger : public Weapon {
 public:
-    Dagger(const string &name = "", int rarity = -1);
+    explicit Dagger(const std::string &name = "", int rarity = -1);
 
 };
 

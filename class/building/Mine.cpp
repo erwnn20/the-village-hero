@@ -4,17 +4,16 @@
 #include "../creature/monsters/Orc.h"
 #include "../creature/monsters/Spider.h"
 #include "../creature/monsters/Troll.h"
-#include "../creature/monsters/Wizard.h"
 #include "../creature/monsters/Wolf.h"
-
-using namespace std;
+#include "../creature/monsters/Wizard.h"
 
 
 Mine::Mine(int difficulty) : Building() {
     m_name = choiceName("../../files/Mine.txt");
 
     m_difficulty = difficulty;
-    for (int i =0 ; i < m_difficulty; i++) {
+
+    for (int i =0 ; i < difficulty; i++) {
         m_monsters.push_back(GenMonster());
     }
     m_gold = difficulty * 10;
@@ -57,7 +56,7 @@ bool Mine::Fight(Hero *warrior) {
         do {
             int i = 1;
             for (auto &monster : m_monsters){
-                cout << i << ": " << monster->Name() << " (" << monster->get_typename(monster) << ")" << endl;
+                cout << i << ": " << monster->Name() << " (" << get_typename(monster) << ")" << endl;
             }
             cout << "Which monster do you want to attack ?" << endl;
             getline(cin, input);
@@ -117,4 +116,6 @@ int Mine::MonsterDead() {
     return nbrDead;
 }
 
-
+template <typename T> std::string Mine::get_typename(T& object){
+    return abi::__cxa_demangle(typeid(object).name(), nullptr, nullptr, nullptr);
+}

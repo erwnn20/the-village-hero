@@ -4,11 +4,13 @@
 
 #ifndef THE_VILLAGE_HERO_VILLAGE_H
 #define THE_VILLAGE_HERO_VILLAGE_H
+
 #include <vector>
+#include <string>
 #include "building/Hostel.h"
 #include "building/Merchant.h"
-#include "building/Mine.h"
 #include "building/SecretMerchant.h"
+#include "building/Mine.h"
 
 
 class Village {
@@ -19,8 +21,8 @@ public:
     Hostel* m_hostel;
     Merchant* m_armorMerchant;
     SecretMerchant* m_weaponMerchant;
-    vector<Mine*> m_mines;
-    string m_name;
+    std::vector<Mine*> m_mines;
+    std::string m_name;
 
 };
 

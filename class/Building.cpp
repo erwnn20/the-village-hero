@@ -3,7 +3,7 @@
 using namespace std;
 
 
-Building::Building(){}
+Building::Building()= default;
 
 
 string Building::getName() const {

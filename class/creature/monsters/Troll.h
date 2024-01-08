@@ -4,12 +4,13 @@
 
 #ifndef THE_VILLAGE_HERO_TROLL_H
 #define THE_VILLAGE_HERO_TROLL_H
+
 #include "../Monster.h"
 
 
 class Troll : public Monster {
 public:
-    Troll(int difficulty);
+    explicit Troll(int difficulty);
 
 };
 

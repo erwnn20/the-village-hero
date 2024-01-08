@@ -4,6 +4,8 @@
 
 #include "Weapon.h"
 
+using namespace std;
+
 Weapon::Weapon(int rarity, int durability, int closeAttack, int rangeAttack, int magicAttack) : Item(rarity){
     m_closeAttack = closeAttack;
     m_rangeAttack = rangeAttack;
@@ -26,4 +28,8 @@ void Weapon::Display(int wide) {
     cout.width(wide); cout << left << "Close Attack" << left << m_closeAttack << endl ;
     cout.width(wide); cout << left << "Range Attack" << left << m_rangeAttack << endl ;
     cout.width(wide); cout << left << "Magic Attack" << left << m_magicAttack << endl ;
+}
+
+template <typename T> std::string Weapon::get_typename(T& object){
+    return abi::__cxa_demangle(typeid(object).name(), nullptr, nullptr, nullptr);
 }

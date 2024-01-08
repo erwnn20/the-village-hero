@@ -2,6 +2,7 @@
 #define THE_VILLAGE_HERO_MINE_H
 
 #include "../Building.h"
+#include "../creature/Hero.h"
 #include "../creature/Monster.h"
 
 using namespace std;
@@ -16,12 +17,14 @@ private:
 
     int MonsterDead();
 
+    template <typename T> std::string get_typename(T& object);
+
 public:
-    Mine(int difficulty);
+    explicit Mine(int difficulty);
 
     static Monster* GenMonster();
     bool Fight(Hero *warrior);
-    bool Defeated() {return m_defeated;};
+    bool Defeated() const {return m_defeated;};
 };
 
 #endif // THE_VILLAGE_HERO_MINE_H

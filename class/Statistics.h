@@ -4,8 +4,8 @@
 
 #ifndef THE_VILLAGE_HERO_STATISTICS_H
 #define THE_VILLAGE_HERO_STATISTICS_H
-#include <string>
 
+#include <string>
 
 class Statistics {
 public:
@@ -17,7 +17,7 @@ public:
     void operator << (int set);
     int Current() const;
 
-    std::string DisplayStr();
+    std::string DisplayStr() const;
 
 private:
     int current;

@@ -5,7 +5,7 @@
 #include "MagicWand.h"
 #include "../../../functions.h"
 
-MagicWand::MagicWand(const string &name, int rarity) : Weapon(rarity) {
+MagicWand::MagicWand(const std::string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {

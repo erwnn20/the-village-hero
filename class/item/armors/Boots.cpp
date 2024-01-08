@@ -5,7 +5,7 @@
 #include "Boots.h"
 #include "../../../functions.h"
 
-Boots::Boots(const string &name, int rarity) : Armor(rarity) {
+Boots::Boots(const std::string &name, int rarity) : Armor(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {

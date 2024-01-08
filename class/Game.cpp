@@ -3,13 +3,12 @@
 //
 
 #include "Game.h"
+#include "creature/hero/Archer.h"
+#include "creature/hero/Assassin.h"
+#include "creature/hero/Magician.h"
+#include "creature/hero/Warrior.h"
+#include "creature/hero/Villager.h"
 #include "../functions.h"
-#include "/creature/hero/Archer.h"
-#include "/creature/hero/Assassin.h"
-#include "/creature/hero/Magician.h"
-#include "/creature/hero/Villager.h"
-#include "/creature/hero/Warrior.h"
-#include "Village.h"
 
 
 Game::Game() {
@@ -27,7 +26,9 @@ Game::Game() {
 
             switch (i) {
                 case 1:
-                    m_player = new Archer();
+                    m_player = new Archer;
+                    cout << "test" << endl;
+
                     validInput = true;
                     break;
                 case 2:
@@ -51,7 +52,7 @@ Game::Game() {
                     break;
             }
 
-        } catch (std::invalid_argument &e) {
+        } catch (std::invalid_argument&e) {
             cout << "Invalid input: " << input << endl
                  << "Please enter a number between 1-5" << endl;
             validInput = false;
@@ -72,7 +73,7 @@ void Game::Play() {
     wait(4000);
 
     short game = 0;
-    while (game == 0){
+    while (true){
         clearConsole();
         switch (village()) {
             case 1:
@@ -89,9 +90,13 @@ void Game::Play() {
                 break;
             case 5:
                 m_player->DisplayPlayer();
+                changeWeapon();
                 break;
         }
         wait(5000);
+        if (game != 0) {
+            break;
+        }
     }
 
     switch (game) {
@@ -109,7 +114,7 @@ void Game::Play() {
     displayWithTime("thanks for playing");
     wait(2000);
     clearConsole();
-    wait(2000)
+    wait(2000);
 }
 
 int Game::village() {
@@ -149,7 +154,7 @@ void Game::hostel() {
             choice = stoi(input);
 
             if (choice == 1) {
-                m_village->m_hostel->Cure(m_player);
+                Hostel::Cure(m_player);
                 displayWithTime("You rest well...\nYour health points are now at their maximum\n");
                 return;
             } else if (choice == 2) {
@@ -250,4 +255,22 @@ int Game::CheckMine() {
         }
     }
     return i;
+}
+
+void Game::changeWeapon() {
+    string input;
+    clearConsole();
+    while (true) {
+        displayWithTime("Want to change the weapons you use ? [y/N]\n");
+        getline(cin, input);
+        if (input == "yes" || input == "YES" || input == "y" || input == "Y") {
+            m_player->ChangeWeapon();
+            return;
+        } else if (input == "no" || input == "NO" || input == "n" || input == "N" || input.empty()) {
+            return;
+        } else {
+            cout << "Incorrect input" << endl;
+        }
+        cout << endl;
+    }
 }
