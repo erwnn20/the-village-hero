@@ -8,7 +8,9 @@ Hostel::Hostel() : Building() {
 
 
 void Hostel::Cure(Hero *warrior) {
-    warrior->UseGold(20);
-    warrior->Cure(warrior->HP()->Max());
+    if(warrior->UseGold(20)){
+        warrior->Cure(warrior->HP()->Max());
+        displayWithTime("You rest well...\nYour health points are now at their maximum\n");
+    }
 }
 

@@ -13,6 +13,7 @@ Mine::Mine(int difficulty) : Building() {
 
     m_difficulty = difficulty;
 
+    m_monsters = {};
     for (int i =0 ; i < difficulty; i++) {
         m_monsters.push_back(GenMonster());
     }
@@ -23,8 +24,9 @@ Mine::Mine(int difficulty) : Building() {
 
 Monster *Mine::GenMonster() {
     Monster* monster;
+
     int difficulty = rand()%4+1;
-    switch (rand()%6) {
+    switch (int n = rand()%6) {
         case 0:
             monster = new Gobelin(difficulty);
             break;

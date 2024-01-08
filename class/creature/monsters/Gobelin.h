@@ -12,7 +12,7 @@ class Gobelin : public Monster {
 public:
     explicit Gobelin(int difficulty);
 
-private:
+//private:
 //    int m_gold;
 
 };

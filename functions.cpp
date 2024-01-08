@@ -23,6 +23,7 @@ void clearConsole()
 void displayWithTime(const string& text)
 {
     int delayMilliseconds = 25;
+    delayMilliseconds = 0; // supp
     for (char letter : text) {
         cout << letter << flush;
         this_thread::sleep_for(chrono::milliseconds(delayMilliseconds));

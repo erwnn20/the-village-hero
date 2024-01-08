@@ -8,8 +8,7 @@
 using namespace std;
 
 Monster::Monster(int difficulty) : Creature() {
-    Statistics diff;
-    m_difficulty = &diff;
+    m_difficulty = new Statistics;
     m_difficulty->SetMax(4);
     *m_difficulty << difficulty;
 

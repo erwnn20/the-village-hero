@@ -6,17 +6,20 @@
 #include "../functions.h"
 
 Village::Village() {
-    choiceName("Village.txt");
+    m_name = choiceName("Village.txt");
 
     m_hostel = new Hostel();
     m_armorMerchant = new Merchant();
     m_weaponMerchant = new SecretMerchant();
 
-    m_mines.push_back(new Mine(1));
-    m_mines.push_back(new Mine(2));
-    m_mines.push_back(new Mine(3));
-    m_mines.push_back(new Mine(4));
-    m_mines.push_back(new Mine(5));
+    m_mines = {};
+    Mine *mine;
+    int i = 1;
+    while (i <= 5){
+        mine = new Mine(i);
+        m_mines.push_back(mine);
+        i++;
+    }
 }
 
 Village::~Village() {

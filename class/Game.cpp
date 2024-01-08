@@ -3,11 +3,6 @@
 //
 
 #include "Game.h"
-#include "creature/hero/Archer.h"
-#include "creature/hero/Assassin.h"
-#include "creature/hero/Magician.h"
-#include "creature/hero/Warrior.h"
-#include "creature/hero/Villager.h"
 #include "../functions.h"
 
 
@@ -30,7 +25,7 @@ void Game::Play() {
                     m_village->m_hostel->getName() +
                     " to heal you, the various merchants to prepare you for battle, and the famous mines for fighting.\n\n");
     displayWithTime("Good luck !");
-    wait(4000);
+    wait(15000);
 
     short game = 0;
     while (true){
@@ -115,7 +110,6 @@ void Game::hostel() {
 
             if (choice == 1) {
                 Hostel::Cure(m_player);
-                displayWithTime("You rest well...\nYour health points are now at their maximum\n");
                 return;
             } else if (choice == 2) {
                 displayWithTime("You return to the village.\n");
@@ -139,7 +133,6 @@ void Game::armor() {
         displayWithTime("What do you want to do ?\n");
         displayWithTime("1: Buy equipment\n2: Go back to the village\n\nYou have " + to_string(m_player->Gold()) + "gold");
         cout << endl;
-        getline(cin, input);
         try {
             choice = stoi(input);
 
@@ -194,7 +187,7 @@ void Game::weapon() {
 short Game::mine() {
     Mine* mine;
     int i = CheckMine();
-    if (i == m_village->m_mines.size()){
+    if ((unsigned) i == m_village->m_mines.size()){
         return 1;
     }
 
@@ -204,11 +197,11 @@ short Game::mine() {
         return -1;
     }
 
-    return (short) ((CheckMine() >= m_village->m_mines.size()) ? 1 : 0);
+    return (short) (((unsigned) CheckMine() >= m_village->m_mines.size()) ? 1 : 0);
 }
 
 int Game::CheckMine() {
-    int i = 0;
+    unsigned int i = 0;
     for(; i < m_village->m_mines.size(); i++){
         if (!m_village->m_mines[i]->Defeated()){
             break;

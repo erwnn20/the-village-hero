@@ -69,12 +69,13 @@ void Merchant::Sell(Hero *warrior) {
         getline(cin, input);
         if (input.empty() || input == "0") {
             cout << "Sale cancelled" << endl;
+            validInput = true;
 
         } else {
             try {
                 int i = stoi(input);
 
-                if (1 <= i && i <= m_forSell.size()) {
+                if (1 <= i && (unsigned) i <= m_forSell.size()) {
                     if (warrior->UseGold(m_forSell[i-1].first)){
                         setInventory(warrior,m_forSell[i-1].second);
                         cout << m_forSell[i-1].second->GetName() << "purchased and added to armor !" << endl;
