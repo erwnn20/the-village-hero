@@ -1,0 +1,10 @@
+Elixir de Protection
+Philtre de Bouclier
+Potion de Fortification
+Breuvage d'Armure
+Remede de Defense
+Infusion de Barriere
+Potion d'Invulnerabilite
+Elixir d'Egide
+Breuvage Protecteur
+Potion de Rempart

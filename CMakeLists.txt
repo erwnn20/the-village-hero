@@ -79,5 +79,6 @@ add_executable(the_village_hero
         functions.h
         class/Game.cpp
         class/Game.h
+        files/includes.h
 
 )

@@ -1,0 +1,10 @@
+Baton de l'Ensorceleur
+Sceptre du Sorcier
+Baton de l'Enchanteur
+Sceptre du Mage
+Baton de l'Arcane
+Sceptre du Magicien
+Baton de l'Alchimiste
+Sceptre de l'Illusionniste
+Baton du Mystique
+Sceptre de l'Elementaliste

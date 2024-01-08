@@ -1,0 +1,10 @@
+//
+// Created by Erwann on 08/01/2024.
+//
+
+#ifndef THE_VILLAGE_HERO_INCLUDES_H
+#define THE_VILLAGE_HERO_INCLUDES_H
+
+
+
+#endif //THE_VILLAGE_HERO_INCLUDES_H
