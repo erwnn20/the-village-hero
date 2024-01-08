@@ -13,6 +13,8 @@
 class Armor : public Item {
 public:
     explicit Armor(int rarity, int durability = 1, int defense = 0);
+    ~Armor() = default;
+
     int GetDefense() const {return m_defense;};
 
     void Display(int wide);

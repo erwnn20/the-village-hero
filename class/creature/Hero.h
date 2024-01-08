@@ -12,6 +12,11 @@
 class Hero : public Creature {
 public:
     Hero();
+    ~Hero();
+
+    void ChooseName();
+    void ChooseClass();
+
     void DisplayPlayer();
     int Gold() const {return m_gold;};
 
@@ -38,6 +43,11 @@ private:
     void LevelUp(int level);
     void StatUp(int statPoints);
 
+    void Archer();
+    void Assassin();
+    void Magician();
+    void Villager();
+    void Warrior();
 
 };
 

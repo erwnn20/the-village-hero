@@ -12,6 +12,8 @@
 class Weapon : public Item {
 public:
     explicit Weapon(int rarity, int durability = 1, int close_attack = 0, int range_attack = 0, int magic_attack = 0);
+    ~Weapon() = default;
+
     int GetCloseAttack() const {return m_closeAttack;};
     int GetRangeAttack() const {return m_rangeAttack;};
     int GetMagicAttack() const {return m_magicAttack;};

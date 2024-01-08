@@ -15,6 +15,8 @@
 class Creature {
 public:
     Creature();
+    ~Creature();
+
     std::string Name() {return m_name;};
     Statistics* HP() {return m_hp;};
 

@@ -9,7 +9,7 @@ Dagger::Dagger(const std::string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {
-        m_name = choiceName("../../../files/Dagger.txt");
+        m_name = choiceName("Dagger.txt");
     }
 
     //durability

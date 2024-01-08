@@ -9,7 +9,7 @@
 
 
 Gobelin::Gobelin(int difficulty) : Monster(difficulty) {
-    m_name = choiceName("../../../files/Gobelin.txt");
+    m_name = choiceName("Gobelin.txt");
 
     //hp
     m_hp->SetMax(m_difficulty->Current() * 10);

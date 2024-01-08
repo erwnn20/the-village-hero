@@ -11,7 +11,6 @@
 class Archer : public Hero {
 public:
     Archer();
-    ~Archer();
 
 };
 

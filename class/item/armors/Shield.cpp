@@ -9,7 +9,7 @@ Shield::Shield(const std::string &name, int rarity) : Armor(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {
-        m_name = choiceName("../../../files/Shield.txt");
+        m_name = choiceName("Shield.txt");
     }
 
     //durability

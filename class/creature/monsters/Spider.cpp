@@ -6,7 +6,7 @@
 #include "../../../functions.h"
 
 Spider::Spider(int difficulty) : Monster(difficulty) {
-    m_name = choiceName("../../../files/Spider.txt");
+    m_name = choiceName("Spider.txt");
 
     //hp
     m_hp->SetMax(m_difficulty->Current() * 8);

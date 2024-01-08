@@ -16,7 +16,7 @@
 class Village {
 public:
     Village();
-
+    ~Village();
 
     Hostel* m_hostel;
     Merchant* m_armorMerchant;

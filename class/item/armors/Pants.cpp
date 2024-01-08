@@ -9,7 +9,7 @@ Pants::Pants(const std::string &name, int rarity) : Armor(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {
-        m_name = choiceName("../../../files/Pants.txt");
+        m_name = choiceName("Pants.txt");
     }
 
     //durability

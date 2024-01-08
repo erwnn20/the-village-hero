@@ -8,10 +8,19 @@
 using namespace std;
 
 Monster::Monster(int difficulty) : Creature() {
+    Statistics diff;
+    m_difficulty = &diff;
     m_difficulty->SetMax(4);
     *m_difficulty << difficulty;
 
     m_statsGrid = {0,0.15,0.2,0.25,0.3};
+}
+
+Monster::~Monster() {
+    delete m_difficulty;
+    while (!m_statsGrid.empty()){
+        m_statsGrid.erase(m_statsGrid.begin());
+    }
 }
 
 void Monster::Attack(Creature* hero) {

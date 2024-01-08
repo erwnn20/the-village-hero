@@ -8,7 +8,7 @@
 
 
 Merchant::Merchant() : Building() {
-    m_name = choiceName("../../files/Merchant.txt");
+    m_name = choiceName("Merchant.txt");
 
     int nbrItem = 5;
     while (nbrItem > 0) {

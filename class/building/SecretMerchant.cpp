@@ -10,7 +10,7 @@
 using namespace std;
 
 SecretMerchant::SecretMerchant() : Building() {
-    m_name = choiceName("../../files/SecretMerchant.txt");
+    m_name = choiceName("SecretMerchant.txt");
 
     int nbrItem = 5;
     while (nbrItem > 0) {

@@ -10,7 +10,7 @@ Sword::Sword(const std::string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {
-        m_name = choiceName("../../../files/Sword.txt");
+        m_name = choiceName("Sword.txt");
     }
 
     //durability

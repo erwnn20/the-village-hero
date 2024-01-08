@@ -7,7 +7,10 @@ using namespace std;
 int main()
 {
     srand((unsigned)time(NULL));
-    Game game;
+
+    Hero player;
+    Village village;
+    Game game(player,village);
     game.Play();
     return 0;
 }

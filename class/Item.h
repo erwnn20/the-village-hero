@@ -13,6 +13,8 @@
 class Item {
 public:
     explicit Item(int rarity);
+    ~Item() = default;
+
     std::string GetName() {return m_name;};
     Statistics* GetDurability(){return m_durability;};
     int GetRarity() const {return m_rarity;};

@@ -3,10 +3,15 @@
 //
 
 #include "Hero.h"
+#include "../item/weapons/Bow.h"
+#include "../item/weapons/Dagger.h"
+#include "../item/weapons/MagicWand.h"
+#include "../item/weapons/Sword.h"
+#include "../../functions.h"
 
 using namespace std;
 
-Hero::Hero() : Creature(){
+Hero::Hero() : Creature() {
     m_hp->SetMax(100);
     *m_hp << m_hp->Max();
 
@@ -14,9 +19,14 @@ Hero::Hero() : Creature(){
     m_level = 0;
     m_gold = 0;
 
-    cout << "What's your hero's name ?" << endl;
-    cin >> m_name;
+    ChooseName();
+    ChooseClass();
+}
 
+Hero::~Hero() {
+    while (!m_inventory.empty()){
+        m_inventory.erase(m_inventory.begin());
+    }
 }
 
 void Hero::Attack(Creature * creature) {
@@ -269,7 +279,7 @@ void Hero::ChangeWeapon() {
                      << "Please enter a number between 1-" << m_inventory.size() << endl;
                 validInput = false;
             }
-            
+
         }
     } while (!validInput);
 }
@@ -297,6 +307,207 @@ void Hero::AddGold(int gold) {
     m_gold += gold;
 
 }
+
+void Hero::Archer() {
+    //agility
+    m_agility->SetMax(75);
+    *m_agility << 15;
+
+    //closeAttack
+    m_closeAttack->SetMax(20);
+    *m_closeAttack << 0;
+    
+
+    //rangeAttack
+    m_rangeAttack->SetMax(120);
+    *m_rangeAttack << 20;
+
+    //magicAttack
+    m_magicAttack->SetMax(50);
+    *m_magicAttack << 5;
+
+    //defense
+    m_defense->SetMax(60);
+    *m_defense << 10;
+
+    //armor
+    m_armor = DefaultArmor();
+
+    //hand
+    m_hand = new Bow("Simple Wooden Bow", 1);
+}
+
+void Hero::Assassin() {
+    //agility
+    m_agility->SetMax(110);
+    *m_agility << 15;
+
+    //closeAttack
+    m_closeAttack->SetMax(85);
+    *m_closeAttack << 15;
+
+    //rangeAttack
+    m_rangeAttack->SetMax(70);
+    *m_rangeAttack << 10;
+
+    //magicAttack
+    m_magicAttack->SetMax(20);
+    *m_magicAttack << 0;
+
+    //defense
+    m_defense->SetMax(40);
+    *m_defense << 20;
+
+    //armor
+    m_armor = DefaultArmor();
+
+    //hand
+    m_hand = new Dagger("Wooden Stake", 1);
+
+}
+
+void Hero::Magician() {
+    //agility
+    m_agility->SetMax(75);
+    *m_agility << 10;
+
+    //closeAttack
+    m_closeAttack->SetMax(20);
+    *m_closeAttack << 0;
+
+    //rangeAttack
+    m_rangeAttack->SetMax(65);
+    *m_rangeAttack << 10;
+
+    //magicAttack
+    m_magicAttack->SetMax(120);
+    *m_magicAttack << 20;
+
+    //defense
+    m_defense->SetMax(45);
+    *m_defense << 10;
+
+    //armor
+    m_armor = DefaultArmor();
+
+    //hand
+    m_hand = new MagicWand("Simple Wooden Wand", 1);
+
+}
+
+void Hero::Villager() {
+    // gold
+    m_gold = 100;
+
+    //agility
+    m_agility->SetMax(65);
+    *m_agility << 10;
+
+    //closeAttack
+    m_closeAttack->SetMax(65);
+    *m_closeAttack << 10;
+
+    //rangeAttack
+    m_rangeAttack->SetMax(65);
+    *m_rangeAttack << 10;
+
+    //magicAttack
+    m_magicAttack->SetMax(65);
+    *m_magicAttack << 10;
+
+    //defense
+    m_defense->SetMax(65);
+    *m_defense << 10;
+
+    //armor
+    m_armor = DefaultArmor();
+
+    //hand
+    m_hand = DefaultWeapon();
+
+}
+
+void Hero::Warrior() {
+    //agility
+    m_agility->SetMax(55);
+    *m_agility << 10;
+
+    //closeAttack
+    m_closeAttack->SetMax(120);
+    *m_closeAttack << 20;
+
+    //rangeAttack
+    m_rangeAttack->SetMax(35);
+    *m_rangeAttack << 5;
+
+    //magicAttack
+    m_magicAttack->SetMax(20);
+    *m_magicAttack << 0;
+
+    //defense
+    m_defense->SetMax(95);
+    *m_defense << 15;
+
+    //armor
+    m_armor = DefaultArmor(1);
+
+    //hand
+    m_hand = new Sword("Wooden Sword", 1);
+
+}
+
+void Hero::ChooseClass() {
+    string input;
+    bool validInput;
+    int i;
+    do {
+        validInput = false;
+        clearConsole();
+        displayWithTime("Which class do you want to play this game ?\n1: Archer\n2: Assassin\n3: Magician\n4: Warrior\n5: Villager\n");
+        cout << endl;
+        getline(cin, input);
+        try {
+            i = stoi(input);
+            switch (i) {
+                case 1:
+                    Archer();
+                    validInput = true;
+                    break;
+                case 2:
+                    Assassin();
+                    validInput = true;
+                    break;
+                case 3:
+                    Magician();
+                    validInput = true;
+                    break;
+                case 4:
+                    Warrior();
+                    validInput = true;
+                    break;
+                case 5:
+                    Villager();
+                    validInput = true;
+                    break;
+                default:
+                    displayWithTime("Please enter a number between 1-5");
+                    break;
+            }
+
+        } catch (std::invalid_argument&e) {
+            cout << "Invalid input: " << input << endl
+                 << "Please enter a number between 1-5" << endl;
+        }
+        wait(2000);
+    } while (!validInput);
+
+}
+
+void Hero::ChooseName() {
+    cout << "What's your hero's name ?" << endl;
+    getline(cin, m_name);
+}
+
 
 template <typename T> std::string Hero::get_typename(T& object){
     return abi::__cxa_demangle(typeid(object).name(), nullptr, nullptr, nullptr);

@@ -11,55 +11,15 @@
 #include "../functions.h"
 
 
-Game::Game() {
-    
-    string input;
-    bool validInput = false;
-    int i;
-    do {
-        clearConsole();
-        displayWithTime("Which class do you want to play this game ?\n1: Archer\n2: Assassin\n3: Magician\n4: Warrior\n5: Villager");
-        cout << endl;
-        getline(cin, input);
-        try {
-            i = stoi(input);
+Game::Game(Hero &player, Village &village) {
+    m_player = &player;
+    m_village = &village ;
+}
 
-            switch (i) {
-                case 1:
-                    m_player = new Archer;
-                    cout << "test" << endl;
+Game::~Game() {
+    delete m_player;
+    delete m_village;
 
-                    validInput = true;
-                    break;
-                case 2:
-                    m_player = new Assassin();
-                    validInput = true;
-                    break;
-                case 3:
-                    m_player = new Magician();
-                    validInput = true;
-                    break;
-                case 4:
-                    m_player = new Warrior();
-                    validInput = true;
-                    break;
-                case 5:
-                    m_player = new Villager();
-                    validInput = true;
-                    break;
-                default:
-                    displayWithTime("Please enter a number between 1-5");
-                    break;
-            }
-
-        } catch (std::invalid_argument&e) {
-            cout << "Invalid input: " << input << endl
-                 << "Please enter a number between 1-5" << endl;
-            validInput = false;
-        }
-    } while (!validInput);
-
-    m_village = new Village();
 }
 
 void Game::Play() {

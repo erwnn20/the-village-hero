@@ -9,7 +9,9 @@
 
 class Statistics {
 public:
-    Statistics(int current, int max);
+    explicit Statistics(int current = 0, int max = 0);
+    ~Statistics() = default;
+
     void SetMax(int nbr);
     int Max() const;
 

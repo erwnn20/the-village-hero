@@ -12,6 +12,8 @@
 class Monster : public Creature {
 public:
     explicit Monster(int difficulty);
+    ~Monster();
+
     int GetDifficulty() {return m_difficulty->Current();};
 
     void Attack(Creature *hero);

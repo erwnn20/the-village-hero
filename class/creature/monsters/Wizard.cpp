@@ -8,7 +8,7 @@
 
 
 Wizard::Wizard(int difficulty) : Monster(difficulty) {
-    m_name = choiceName("../../../files/Wizard.txt");
+    m_name = choiceName("Wizard.txt");
 
     //hp
     m_hp->SetMax(m_difficulty->Current() * 25);

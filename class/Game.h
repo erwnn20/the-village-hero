@@ -10,7 +10,8 @@
 
 class Game {
 public:
-    Game();
+    Game(Hero &player, Village &village);
+    ~Game();
 
     void Play();
 
@@ -26,7 +27,6 @@ private:
 
     Village* m_village;
     Hero* m_player;
-    Hero m_player2;
 
 };
 

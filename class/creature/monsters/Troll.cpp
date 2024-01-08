@@ -8,7 +8,7 @@
 
 
 Troll::Troll(int difficulty) : Monster(difficulty) {
-    m_name = choiceName("../../../files/Troll.txt");
+    m_name = choiceName("Troll.txt");
 
     //hp
     m_hp->SetMax(m_difficulty->Current() * 35);

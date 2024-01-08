@@ -10,6 +10,7 @@ protected:
 
 public:
     Building();
+    ~Building() = default;
 
     std::string getName() const;
 };

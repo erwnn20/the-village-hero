@@ -9,7 +9,7 @@ Mace::Mace(const std::string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {
-        m_name = choiceName("../../../files/Mace.txt");
+        m_name = choiceName("Mace.txt");
     }
 
     //durability

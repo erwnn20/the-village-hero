@@ -6,7 +6,7 @@
 #include "../../../functions.h"
 
 Wolf::Wolf(int difficulty) : Monster(difficulty) {
-    m_name = choiceName("../../../files/Wolf.txt");
+    m_name = choiceName("Wolf.txt");
 
     //hp
     m_hp->SetMax(m_difficulty->Current() * 9);

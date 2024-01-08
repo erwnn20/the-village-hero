@@ -5,6 +5,8 @@
 #include "Item.h"
 
 Item::Item(int rarity) {
+    m_durability = new Statistics;
+
     if (rarity == -1) {
         rarity = (rand() % 15) + 1;
     } else if (rarity < 0) {

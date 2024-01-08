@@ -6,7 +6,13 @@
 
 using namespace std;
 
-Creature::Creature() = default;
+Creature::Creature() {
+    m_hp = new Statistics();
+    m_agility = new Statistics();
+    m_closeAttack = new Statistics();
+    m_rangeAttack = new Statistics();
+    m_magicAttack = new Statistics();
+    m_defense = new Statistics();}
 
 bool Creature::CheckAlive() {
     if (m_hp->Current() <= 0) {
@@ -37,6 +43,15 @@ int Creature::Protect() {
     return protection;
 }
 
-//template <typename T> char* Creature::get_typename(T& object){
-//    return abi::__cxa_demangle(typeid(object).name(), nullptr, nullptr, nullptr);
-//}
+Creature::~Creature() {
+    delete m_hp;
+    delete m_agility;
+    delete m_closeAttack;
+    delete m_rangeAttack;
+    delete m_magicAttack;
+    delete m_defense;
+    while (!m_armor.empty()){
+        m_armor.erase(m_armor.begin());
+    }
+    delete m_hand;
+}

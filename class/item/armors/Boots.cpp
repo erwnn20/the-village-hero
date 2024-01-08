@@ -9,7 +9,7 @@ Boots::Boots(const std::string &name, int rarity) : Armor(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {
-        m_name = choiceName("../../../files/Boots.txt");
+        m_name = choiceName("Boots.txt");
     }
 
     //durability

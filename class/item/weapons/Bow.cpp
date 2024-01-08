@@ -9,7 +9,7 @@ Bow::Bow(const std::string &name, int rarity) : Weapon(rarity) {
     if (!name.empty()) {
         m_name = name;
     } else {
-        m_name = choiceName("../../../files/Bow.txt");
+        m_name = choiceName("Bow.txt");
     }
 
     //durability

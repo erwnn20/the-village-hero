@@ -9,7 +9,7 @@
 
 
 Mine::Mine(int difficulty) : Building() {
-    m_name = choiceName("../../files/Mine.txt");
+    m_name = choiceName("Mine.txt");
 
     m_difficulty = difficulty;
 

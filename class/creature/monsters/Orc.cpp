@@ -8,7 +8,7 @@
 
 
 Orc::Orc(int difficulty) : Monster(difficulty) {
-    m_name = choiceName("../../../files/Orc.txt");
+    m_name = choiceName("Orc.txt");
 
 
     //hp

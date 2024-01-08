@@ -41,16 +41,16 @@ add_executable(the_village_hero
         class/creature/Hero.h
         class/creature/Monster.cpp
         class/creature/Monster.h
-        class/creature/hero/Magician.cpp
-        class/creature/hero/Magician.h
-        class/creature/hero/Archer.cpp
-        class/creature/hero/Archer.h
-        class/creature/hero/Warrior.cpp
-        class/creature/hero/Warrior.h
-        class/creature/hero/Assassin.cpp
-        class/creature/hero/Assassin.h
-        class/creature/hero/Villager.cpp
-        class/creature/hero/Villager.h
+#        class/creature/hero/Magician.cpp
+#        class/creature/hero/Magician.h
+#        class/creature/hero/Archer.cpp
+#        class/creature/hero/Archer.h
+#        class/creature/hero/Warrior.cpp
+#        class/creature/hero/Warrior.h
+#        class/creature/hero/Assassin.cpp
+#        class/creature/hero/Assassin.h
+#        class/creature/hero/Villager.cpp
+#        class/creature/hero/Villager.h
         class/creature/monsters/Gobelin.cpp
         class/creature/monsters/Gobelin.h
         class/creature/monsters/Orc.cpp
@@ -79,6 +79,5 @@ add_executable(the_village_hero
         functions.h
         class/Game.cpp
         class/Game.h
-        files/includes.h
 
 )

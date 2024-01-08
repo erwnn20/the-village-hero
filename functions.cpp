@@ -8,7 +8,6 @@
 #include <thread>
 #include <vector>
 #include <fstream>
-
 #include "functions.h"
 
 
@@ -37,7 +36,7 @@ void wait(int milliseconds)
 }
 
 string choiceName(const string& name) {
-    ifstream file(name);
+    ifstream file("files/" + name);
     string line;
     vector<string> lines;
 

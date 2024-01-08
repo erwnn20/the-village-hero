@@ -3,7 +3,7 @@
 
 
 Hostel::Hostel() : Building() {
-    m_name = choiceName("../../files/Hostel.txt");
+    m_name = choiceName("Hostel.txt");
 }
 
 
